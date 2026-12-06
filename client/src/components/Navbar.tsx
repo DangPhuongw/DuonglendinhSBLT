@@ -70,91 +70,75 @@ export const Navbar: React.FC = () => {
     }
   };
 
+  const ctrl =
+    'h-8 px-3 rounded-lg flex items-center gap-2 text-[13px] font-medium border border-transparent cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C873]/40';
+  const stateDot = (on: boolean) => (
+    <span className={`w-1.5 h-1.5 rounded-full ${on ? 'bg-[#F7C873]' : 'border border-[#7C84BC]'}`} aria-hidden="true" />
+  );
+
   return (
-    <header className="relative w-full h-14 shrink-0 bg-[#05060F]/70 backdrop-blur-xl border-b border-[#262E66]/80 px-3 sm:px-6 flex items-center justify-between z-50">
-      <span className="nav-hairline" aria-hidden="true" />
-      <div className="flex items-center gap-3">
-        {/* Brand Logo ĐẤU TRƯỜNG TRÍ TUỆ */}
-        <div className="flex items-center gap-2.5 cursor-pointer group">
-          {/* Biểu tượng: hành tinh có vòng quỹ đạo và một vệ tinh đang xoay */}
-          <svg viewBox="0 0 36 36" className="w-9 h-9 shrink-0 overflow-visible" aria-hidden="true">
-            <defs>
-              <radialGradient id="nav-planet" cx="35%" cy="30%" r="75%">
-                <stop offset="0" stopColor="#FBE0A8" />
-                <stop offset="0.55" stopColor="#9B7BFF" />
-                <stop offset="1" stopColor="#2A2470" />
-              </radialGradient>
-            </defs>
-            <circle cx="18" cy="18" r="15.5" fill="none" stroke="#7CB4FF" strokeOpacity="0.28" strokeWidth="0.8" />
-            <circle cx="18" cy="18" r="8.2" fill="url(#nav-planet)" />
-            <g className="orbit-ring">
-              <ellipse cx="18" cy="18" rx="15.5" ry="15.5" fill="none" />
-              <circle cx="18" cy="2.5" r="1.7" fill="#F7C873" />
-            </g>
-          </svg>
-          <span className="hidden min-[430px]:flex flex-col leading-none min-w-0">
-            <span className="font-heading font-bold whitespace-nowrap tracking-[0.08em] sm:tracking-[0.14em] text-[#EEF0FF] text-[11px] min-[400px]:text-sm sm:text-base group-hover:text-[#FBE0A8] transition-colors">
-              ĐẤU TRƯỜNG TRÍ TUỆ
-            </span>
-            <span className="tech-label !text-[0.55rem] !tracking-[0.34em] mt-1 hidden sm:block">Olympia Arena</span>
-          </span>
-        </div>
+    <header className="relative w-full h-14 shrink-0 bg-[#05060F]/70 border-b border-[#EEF0FF]/[0.08] px-3 sm:px-6 flex items-center justify-between z-50">
+      {/* Logo: đỉnh núi với chấm vàng ở đỉnh, cạnh tên sản phẩm */}
+      <div className="flex items-center gap-2.5">
+        <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+          <path d="M2 20 L9.5 9 L13 13.5 L16 9.5 L22 20 Z" fill="#EEF0FF" fillOpacity="0.9" />
+          <circle cx="16" cy="5" r="2" fill="#F7C873" />
+        </svg>
+        <span className="hidden min-[430px]:block font-sans font-medium text-[15px] text-[#EEF0FF] whitespace-nowrap">
+          Đấu trường trí tuệ
+        </span>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-1 sm:gap-2">
         {/* Voice reading toggle + volume */}
         <button
           onClick={toggleTts}
-          className={`flex items-center gap-2 text-xs sm:text-sm font-bold font-heading px-3.5 py-1.5 rounded-xl border transition-all active:scale-95 ${
-            ttsEnabled
-              ? 'bg-[#F7C873] text-[#05060F] border-[#F7C873] shadow-glow-yellow'
-              : 'bg-[#11163A] text-[#A6ACDB] border-[#262E66] hover:border-[#F7C873]/60 hover:text-[#EEF0FF]'
-          }`}
+          aria-pressed={ttsEnabled}
+          className={`${ctrl} ${ttsEnabled ? 'text-[#EEF0FF] bg-[#141A44] border-[#EEF0FF]/[0.08]' : 'text-[#A6ACDB] hover:text-[#EEF0FF] hover:bg-[#141A44]'}`}
           title={ttsEnabled ? 'Tắt đọc câu hỏi (Tiếng Việt)' : 'Bật đọc câu hỏi (Tiếng Việt)'}
         >
-          <Headphones size={17} className="stroke-[2.5]" />
-          <span className="hidden sm:inline">
-            {ttsEnabled ? 'Giọng đọc: BẬT' : 'Giọng đọc: TẮT'}
-          </span>
+          <Headphones size={16} strokeWidth={1.5} className="text-[#A6ACDB]" />
+          <span className="hidden sm:inline">Giọng đọc</span>
+          {stateDot(ttsEnabled)}
         </button>
         {/* Thiết bị không có giọng tiếng Việt: giọng đọc bị tắt để khỏi đọc nhầm bằng tiếng Anh */}
         {voiceStatus === 'missing' && (
           <div className="relative">
             <button
               onClick={() => setShowVoiceHelp((v) => !v)}
-              className="flex items-center gap-1.5 text-xs font-bold font-heading px-2.5 py-1.5 rounded-xl bg-[#D6903F]/15 text-[#D6903F] border border-[#D6903F]/60 hover:bg-[#D6903F]/25 transition-colors"
+              className={`${ctrl} text-[#E0A458] hover:bg-[#141A44]`}
               title="Máy chưa có giọng đọc tiếng Việt: bấm để xem cách cài"
               aria-label="Máy chưa có giọng đọc tiếng Việt"
               aria-expanded={showVoiceHelp}
             >
-              <AlertTriangle size={16} className="stroke-[2.5]" />
+              <AlertTriangle size={16} strokeWidth={1.5} />
               <span className="hidden lg:inline">Chưa có giọng Việt</span>
             </button>
             {showVoiceHelp && (
               <div
                 role="dialog"
-                className="absolute right-0 top-full mt-2 w-[min(22rem,90vw)] z-[60] rounded-2xl bg-[#0A0D22] border border-[#D6903F]/60 shadow-2xl p-4 text-left"
+                className="rx-fade-up absolute right-0 top-full mt-2 w-[min(22rem,90vw)] z-[60] rounded-xl bg-[#0A0D22]/90 border border-[#EEF0FF]/10 shadow-[0_12px_32px_rgba(0,0,0,0.5)] p-4 text-left"
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <p className="font-heading font-black text-sm text-[#D6903F]">Thiết bị chưa có giọng đọc tiếng Việt</p>
-                  <button onClick={() => setShowVoiceHelp(false)} className="text-[#A6ACDB] hover:text-white" aria-label="Đóng">
-                    <X size={16} />
+                  <p className="font-sans font-medium text-sm text-[#EEF0FF]">Thiết bị chưa có giọng đọc tiếng Việt</p>
+                  <button onClick={() => setShowVoiceHelp(false)} className="text-[#A6ACDB] hover:text-[#EEF0FF] cursor-pointer" aria-label="Đóng">
+                    <X size={16} strokeWidth={1.75} />
                   </button>
                 </div>
-                <p className="text-xs text-[#A6ACDB] mb-2">
+                <p className="text-[13px] leading-5 text-[#A6ACDB] mb-2">
                   Giọng đọc câu hỏi đã được tạm tắt trên máy này để không đọc nhầm bằng tiếng Anh. Cài giọng tiếng Việt rồi tải lại trang:
                 </p>
-                <ul className="space-y-1.5 text-xs text-[#EEF0FF] list-disc pl-4">
-                  <li><b>Windows:</b> Cài đặt → Thời gian &amp; ngôn ngữ → Giọng nói → Thêm giọng nói → Tiếng Việt. Hoặc dùng trình duyệt <b>Microsoft Edge</b> (có sẵn giọng Hoài My, Nam Minh).</li>
-                  <li><b>Android:</b> Cài đặt → Chuyển văn bản thành giọng nói → Google → cài dữ liệu giọng nói Tiếng Việt.</li>
-                  <li><b>iPhone / iPad / Mac:</b> Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt (Linh).</li>
+                <ul className="space-y-1.5 text-[13px] leading-5 text-[#EEF0FF] list-disc pl-4">
+                  <li><span className="font-medium">Windows:</span> Cài đặt → Thời gian &amp; ngôn ngữ → Giọng nói → Thêm giọng nói → Tiếng Việt. Hoặc dùng trình duyệt Microsoft Edge (có sẵn giọng Hoài My, Nam Minh).</li>
+                  <li><span className="font-medium">Android:</span> Cài đặt → Chuyển văn bản thành giọng nói → Google → cài dữ liệu giọng nói Tiếng Việt.</li>
+                  <li><span className="font-medium">iPhone, iPad, Mac:</span> Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt (Linh).</li>
                 </ul>
               </div>
             )}
           </div>
         )}
         <VolumeSlider
-          className="hidden xl:flex"
+          className="hidden xl:flex mr-2"
           label="Âm lượng giọng đọc"
           value={ttsVolume}
           onChange={changeTtsVolume}
@@ -165,20 +149,16 @@ export const Navbar: React.FC = () => {
         {/* BGM Music toggle */}
         <button
           onClick={toggleBgm}
-          className={`flex items-center gap-1.5 text-xs sm:text-sm font-bold font-heading px-3 py-1.5 rounded-xl border transition-all active:scale-95 ${
-            bgmEnabled
-              ? 'bg-[#11163A] text-[#F7C873] border-[#F7C873]/60 shadow-glow-yellow'
-              : 'bg-[#11163A] text-[#6D75AD] border-[#262E66] hover:text-[#A6ACDB]'
-          }`}
-          title={bgmEnabled ? 'Nhạc nền: Đang BẬT (bấm để tắt)' : 'Nhạc nền: Đang TẮT (bấm để bật)'}
+          aria-pressed={bgmEnabled}
+          className={`${ctrl} ${bgmEnabled ? 'text-[#EEF0FF] bg-[#141A44] border-[#EEF0FF]/[0.08]' : 'text-[#A6ACDB] hover:text-[#EEF0FF] hover:bg-[#141A44]'}`}
+          title={bgmEnabled ? 'Nhạc nền đang bật (bấm để tắt)' : 'Nhạc nền đang tắt (bấm để bật)'}
         >
-          <Music size={17} className={`stroke-[2.5] ${bgmEnabled ? 'animate-pulse text-[#F7C873]' : 'text-[#6D75AD]'}`} />
-          <span className="hidden md:inline">
-            {bgmEnabled ? 'Nhạc nền: BẬT' : 'Nhạc nền: TẮT'}
-          </span>
+          <Music size={16} strokeWidth={1.5} className="text-[#A6ACDB]" />
+          <span className="hidden md:inline">Nhạc nền</span>
+          {stateDot(bgmEnabled)}
         </button>
         <VolumeSlider
-          className="hidden xl:flex"
+          className="hidden xl:flex mr-2"
           label="Âm lượng nhạc nền"
           value={bgmVolume}
           onChange={changeBgmVolume}
@@ -188,29 +168,22 @@ export const Navbar: React.FC = () => {
         {/* Fullscreen toggle */}
         <button
           onClick={toggleFullscreen}
-          className={`p-2 sm:p-2.5 rounded-xl border transition-all active:scale-95 flex items-center justify-center ${
-            isFullscreen
-              ? 'bg-[#B9C0EA]/20 text-[#B9C0EA] border-[#B9C0EA] shadow-glow-cyan'
-              : 'bg-[#11163A] text-[#A6ACDB] hover:text-[#B9C0EA] hover:border-[#F7C873]/60 border-[#262E66] hover:shadow-glow-yellow'
-          }`}
+          aria-pressed={isFullscreen}
+          className={`${ctrl} w-8 !px-0 justify-center ${isFullscreen ? 'text-[#EEF0FF] bg-[#141A44] border-[#EEF0FF]/[0.08]' : 'text-[#A6ACDB] hover:text-[#EEF0FF] hover:bg-[#141A44]'}`}
           title={isFullscreen ? 'Thu nhỏ màn hình (Esc)' : 'Mở toàn màn hình (F11)'}
           aria-label={isFullscreen ? 'Thu nhỏ màn hình' : 'Mở toàn màn hình'}
         >
-          {isFullscreen ? (
-            <Minimize size={18} className="stroke-[2.5]" />
-          ) : (
-            <Maximize size={18} className="stroke-[2.5]" />
-          )}
+          {isFullscreen ? <Minimize size={16} strokeWidth={1.5} /> : <Maximize size={16} strokeWidth={1.5} />}
         </button>
 
         {/* Leave room button */}
         {room && (
           <button
             onClick={leaveRoom}
-            className="flex items-center gap-1.5 text-xs sm:text-sm font-bold font-heading px-3 sm:px-3.5 py-1.5 rounded-xl bg-[#11163A] hover:bg-[#FF5D8F] text-[#FF5D8F] hover:text-white border border-[#FF5D8F]/50 hover:border-[#FF5D8F] transition-all active:scale-95 hover:shadow-glow-danger"
+            className={`${ctrl} ml-1 text-[#A6ACDB] border-[#EEF0FF]/10 hover:text-[#F2A3A5] hover:border-[#E5484D]/40`}
             title="Rời phòng"
           >
-            <LogOut size={16} className="stroke-[2.5]" />
+            <LogOut size={16} strokeWidth={1.5} />
             <span className="hidden sm:inline">Rời phòng</span>
           </button>
         )}

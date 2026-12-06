@@ -68,16 +68,16 @@ export const VcnvKeywordFx: React.FC = React.memo(() => {
       <div key={fx.key} className="fixed inset-0 z-[85] pointer-events-none flex items-center justify-center px-4" role="status" aria-live="assertive">
         <div className="cnv-win-glow absolute inset-0" />
         <div className="cnv-win-card relative text-center rounded-2xl border border-[#43E6B5]/70 bg-[#05060F]/85 px-6 sm:px-10 py-5 sm:py-7 shadow-glow-success">
-          <div className="flex items-center justify-center gap-2 text-[#43E6B5] font-heading font-black uppercase tracking-[0.2em] text-sm sm:text-base">
+          <div className="flex items-center justify-center gap-2 text-[#43E6B5] font-heading font-semibold text-sm sm:text-base">
             <CheckCircle2 size={20} />
-            Chính xác!
+            Chính xác
           </div>
           {fx.keyword && (
-            <div className="mt-2 font-heading font-black text-3xl sm:text-5xl lg:text-6xl text-gold-gradient tracking-[0.12em] break-words">
+            <div className="mt-2 font-heading font-semibold text-3xl sm:text-5xl lg:text-6xl text-[#F7C873] tracking-[0.06em] break-words">
               {fx.keyword}
             </div>
           )}
-          <div className="mt-2 text-sm sm:text-lg font-bold text-[#EEF0FF]">
+          <div className="mt-2 text-sm sm:text-lg font-medium text-[#EEF0FF]">
             <span className="text-[#F7C873]">{fx.name}</span> đã giải được chướng ngại vật
           </div>
         </div>
@@ -92,8 +92,8 @@ export const VcnvKeywordFx: React.FC = React.memo(() => {
         <div className="cnv-alarm-banner flex items-center gap-3 rounded-2xl border-2 border-[#FF5D8F] bg-[#2A0F24]/90 px-4 py-3 shadow-glow-danger-lg">
           <Siren size={28} className="text-[#FF5D8F] shrink-0 cnv-siren" />
           <div className="min-w-0 text-left">
-            <div className="font-heading font-black uppercase tracking-[0.18em] text-[#FF5D8F] text-sm sm:text-base">Sai rồi!</div>
-            <div className="text-xs sm:text-sm font-bold text-[#FFB6CF] truncate">
+            <div className="font-heading font-semibold text-[#FF5D8F] text-sm sm:text-base">Sai rồi</div>
+            <div className="text-xs sm:text-sm font-medium text-[#FFB6CF] truncate">
               {fx.name} đoán “{fx.guess || '...'}” và bị loại khỏi vòng này
             </div>
           </div>

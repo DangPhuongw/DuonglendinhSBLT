@@ -119,9 +119,9 @@ export const HopeStarBurst: React.FC = () => {
         <div className="hope-banner relative flex items-center gap-3 rounded-full border border-[#F7C873]/70 bg-[#05060F]/80 pl-2 pr-5 py-1.5 shadow-glow-yellow-lg">
           <StarShape size={44} className="hope-star-main w-10 h-10 sm:w-12 sm:h-12 shrink-0" />
           <div className="text-left leading-tight">
-            <div className="font-heading font-black text-base sm:text-xl text-[#F7C873] uppercase tracking-wider whitespace-nowrap">Ngôi sao hy vọng</div>
+            <div className="font-heading font-semibold text-base sm:text-xl text-[#F7C873] whitespace-nowrap">Ngôi sao hy vọng</div>
             {playerName && (
-              <div className="font-heading font-bold text-xs sm:text-sm text-[#FBE0A8] whitespace-nowrap">{playerName} đặt ngôi sao cho câu này</div>
+              <div className="font-heading font-medium text-xs sm:text-sm text-[#FBE0A8] whitespace-nowrap">{playerName} đặt ngôi sao cho câu này</div>
             )}
           </div>
         </div>

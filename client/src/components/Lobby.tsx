@@ -5,23 +5,28 @@ import { ANTI_CHEAT_RULE } from '../utils/antiCheatRules';
 import { InviteLink } from './InviteLink';
 import { AvatarPicker } from './AvatarPicker';
 import { PlayerAvatar } from './PlayerAvatar';
+import { SummitRoute } from './SummitRoute';
 import { loadMyAvatar, saveMyAvatar } from '../utils/avatar';
-import {
-  ShieldAlert,
-  Users,
-  Upload,
-  Play,
-  CheckCircle2,
-  Copy,
-  Check,
-  X,
-  Sparkles,
-  Download,
-  Eye,
-  Trophy,
-  Shield,
-  Info,
-} from 'lucide-react';
+import { ShieldAlert, Upload, Play, Copy, Check, X, Download, Info } from 'lucide-react';
+
+/*
+ * Bảng màu sảnh chờ (dải trung tính ánh mực, một màu nhấn vàng):
+ *   nền #05060F · thẻ #0A0D22 · nổi #141A44 · viền rgba(238,240,245,0.08)
+ *   chữ #EEF0FF / #A6ACDB / #7C84BC · nhấn #F7C873 · lỗi #E5484D · tốt #4CC38A
+ */
+/** Màu riêng của từng ghế thí sinh 1 đến 5, dùng cho dải đèn bục, số ghế và viền ảnh. */
+export const SEAT_COLORS = ['#FF7A9C', '#5AA9FF', '#F7C873', '#4FD8A0', '#B79BFF'] as const;
+
+const card = 'bg-[#0A0D22]/90 border border-[#EEF0FF]/[0.08]';
+const label = 'block text-sm font-medium text-[#A6ACDB] mb-2';
+const input =
+  'w-full h-11 px-4 bg-[#05060F] border border-[#EEF0FF]/10 rounded-lg text-[#EEF0FF] placeholder-[#7C84BC] focus:outline-none focus:border-[#F7C873]/70 focus-visible:ring-2 focus-visible:ring-[#F7C873]/25 transition-colors duration-150';
+const btnPrimary =
+  'h-11 px-5 rounded-lg bg-[#F7C873] hover:bg-[#FBD796] text-[#05060F] font-medium text-[15px] flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-[background-color,transform] duration-150 disabled:opacity-60 disabled:cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C873]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0D22]';
+const btnSecondary =
+  'h-11 px-5 rounded-lg bg-[#141A44] hover:bg-[#1B2255] text-[#EEF0FF] border border-[#EEF0FF]/10 font-medium text-[15px] flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-[background-color,transform] duration-150 disabled:opacity-60 disabled:cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C873]/40';
+const btnSmall =
+  'h-8 px-3 rounded-lg bg-[#141A44] hover:bg-[#1B2255] text-[#EEF0FF] border border-[#EEF0FF]/10 text-[13px] font-medium flex items-center gap-2 cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C873]/40';
 
 export const Lobby: React.FC = () => {
   const room = useGameStore((s) => s.room);
@@ -72,7 +77,7 @@ export const Lobby: React.FC = () => {
   if (!room || !myPlayer) {
     const handleCreate = async (e: React.FormEvent) => {
       e.preventDefault();
-      if (!name.trim()) return setErrorMsg('Vui lòng nhập tên người chơi.');
+      if (!name.trim()) return setErrorMsg('Nhập tên người chơi');
       setIsCreating(true);
       setErrorMsg('');
       const res = await createRoom(name.trim());
@@ -95,8 +100,8 @@ export const Lobby: React.FC = () => {
 
     const handleJoin = async (e: React.FormEvent, code?: string) => {
       e.preventDefault();
-      if (!name.trim()) return setErrorMsg('Vui lòng nhập tên người chơi.');
-      if (!roomCodeInput.trim()) return setErrorMsg('Vui lòng nhập mã phòng (6 ký tự).');
+      if (!name.trim()) return setErrorMsg('Nhập tên người chơi');
+      if (!roomCodeInput.trim()) return setErrorMsg('Nhập mã phòng gồm 6 ký tự');
       setIsJoining(true);
       setErrorMsg('');
       const res = await joinRoom(name.trim(), (code || roomCodeInput).trim().toUpperCase());
@@ -107,29 +112,25 @@ export const Lobby: React.FC = () => {
 
     const handleInvitedJoin = (e: React.FormEvent) => handleJoin(e, invitedCode);
 
+    const errorBox = errorMsg && (
+      <div className="mb-5 px-4 py-3 bg-[#E5484D]/10 border border-[#E5484D]/30 rounded-lg text-[#F2A3A5] text-sm" role="alert">
+        {errorMsg}
+      </div>
+    );
+
     if (invitedCode && !showFullForm) {
       return (
-        <div className="w-full h-full flex flex-col items-center justify-center p-2 sm:p-4">
-          <form
-            onSubmit={handleInvitedJoin}
-            className="w-full max-w-md bg-[#0A0D22]/95 backdrop-blur-xl border-2 border-[#262E66] rounded-3xl hud p-6 sm:p-8 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85)] text-[#EEF0FF]"
-          >
-            <div className="text-center mb-5">
-              <h1 className="text-2xl sm:text-3xl font-display font-bold text-gold-gradient tracking-[0.06em]">ĐẤU TRƯỜNG TRÍ TUỆ</h1>
-              <p className="mt-2 text-sm text-[#A6ACDB] font-medium">Bạn được mời vào phòng thi</p>
-              <div className="mt-2 inline-block font-digital text-3xl sm:text-4xl font-bold tracking-widest text-[#05060F] bg-[#F7C873] px-4 py-1 rounded-xl shadow-glow-yellow tabular-nums">
-                {invitedCode}
-              </div>
+        <div className="w-full h-full overflow-hidden flex flex-col items-center justify-center p-4">
+          <form onSubmit={handleInvitedJoin} className={`rx-fade-up w-full max-w-[420px] ${card} rounded-2xl p-6 sm:p-8 text-[#EEF0FF]`}>
+            <p className="text-sm text-[#A6ACDB]">Bạn được mời vào phòng</p>
+            <div className="mt-1 mb-6 font-digital text-[40px] leading-none font-medium tracking-[0.12em] text-[#F7C873] tabular-nums">
+              {invitedCode}
             </div>
 
-            {errorMsg && (
-              <div className="mb-4 p-3 bg-[#FF5D8F]/15 border border-[#FF5D8F]/50 rounded-xl text-[#FF5D8F] text-xs sm:text-sm font-bold text-center" role="alert">
-                {errorMsg}
-              </div>
-            )}
+            {errorBox}
 
-            <label className="block text-xs sm:text-sm font-heading font-bold uppercase tracking-wider mb-1.5" htmlFor="invite-name">
-              Tên hiển thị của bạn
+            <label className={label} htmlFor="invite-name">
+              Tên hiển thị
             </label>
             <input
               id="invite-name"
@@ -139,18 +140,14 @@ export const Lobby: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={24}
-              className="w-full h-12 px-4 bg-[#05060F] border border-[#262E66] rounded-xl text-[#EEF0FF] font-bold placeholder-[#6D75AD] focus:outline-none focus:border-[#F7C873]/70 focus:shadow-glow-yellow transition-all text-base"
+              className={`${input} text-base`}
             />
-            <div className="mt-4">
-              <span className="block text-xs sm:text-sm font-heading font-bold uppercase tracking-wider mb-1.5">Ảnh đại diện</span>
+            <div className="mt-5">
+              <span className={label}>Ảnh đại diện</span>
               <AvatarPicker value={avatar} onChange={chooseAvatar} />
             </div>
-            <button
-              type="submit"
-              disabled={isJoining}
-              className="mt-3 w-full h-12 bg-[#F7C873] hover:bg-[#FBE0A8] disabled:opacity-60 text-[#05060F] font-heading font-extrabold rounded-xl border border-[#F7C873] shadow-glow-yellow active:scale-95 transition-all text-sm uppercase tracking-wider cursor-pointer"
-            >
-              {isJoining ? 'Đang vào phòng...' : 'Vào phòng ngay'}
+            <button type="submit" disabled={isJoining} className={`${btnPrimary} mt-6 w-full`}>
+              {isJoining ? 'Đang vào phòng…' : 'Vào phòng'}
             </button>
             <button
               type="button"
@@ -158,7 +155,7 @@ export const Lobby: React.FC = () => {
                 setShowFullForm(true);
                 setErrorMsg('');
               }}
-              className="mt-3 w-full text-xs sm:text-sm text-[#A6ACDB] hover:text-[#B9C0EA] font-medium underline underline-offset-4 cursor-pointer"
+              className="mt-4 w-full text-sm text-[#A6ACDB] hover:text-[#EEF0FF] underline underline-offset-4 decoration-[#EEF0FF]/20 cursor-pointer transition-colors duration-150"
             >
               Không phải phòng này? Tạo phòng mới hoặc nhập mã khác
             </button>
@@ -168,89 +165,70 @@ export const Lobby: React.FC = () => {
     }
 
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center p-2 sm:p-4">
-        <div className="w-full max-w-md bg-[#0A0D22]/95 backdrop-blur-xl border-2 border-[#262E66] rounded-3xl hud p-6 sm:p-8 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85)] text-[#EEF0FF] relative">
-          {/* Header */}
-          <div className="text-center mb-5">
-            <div className="inline-block relative mb-1.5">
-              <h1 className="text-2xl sm:text-3xl font-display font-bold text-gold-gradient tracking-[0.06em] relative z-10">
-                ĐẤU TRƯỜNG TRÍ TUỆ
-              </h1>
-              <div className="absolute bottom-0 left-0 right-0 h-2.5 bg-[#F7C873]/30 blur-sm rounded" />
-            </div>
-            <p className="text-xs sm:text-sm font-medium text-[#A6ACDB] leading-relaxed">
-              Mô phỏng theo format chương trình Đường lên đỉnh Olympia
+      <div className="w-full h-full overflow-hidden flex items-center justify-center px-2 py-4 sm:px-4">
+        <div className="rx-fade-up w-full grid lg:grid-cols-[400px_minmax(0,1fr)] xl:grid-cols-[420px_minmax(0,1fr)] gap-10 xl:gap-16 items-center">
+          {/* Cột trái: tiêu đề + biểu mẫu */}
+          <div className="w-full max-w-[420px] mx-auto lg:mx-0">
+            <h1 className="font-display text-[44px] sm:text-[56px] xl:text-[64px] leading-[1.02] font-bold tracking-[-0.01em] text-[#EEF0FF]">
+              Đấu trường <span className="block text-[#F7C873]">trí tuệ</span>
+            </h1>
+            <p className="mt-3 text-[15px] leading-[22px] text-[#A6ACDB]">
+              Phòng thi theo format Đường lên đỉnh Olympia: bốn vòng, năm thí sinh, khán giả xem trực tiếp.
             </p>
-          </div>
 
-          {errorMsg && (
-            <div className="mb-4 p-3 bg-[#FF5D8F]/15 border border-[#FF5D8F]/50 rounded-xl text-[#FF5D8F] text-xs sm:text-sm font-bold shadow-glow-danger text-center">
-              {errorMsg}
-            </div>
-          )}
+            <div className={`mt-8 ${card} rounded-2xl p-6 text-[#EEF0FF]`}>
+              {errorBox}
 
-          <div className="space-y-4">
-            <div>
-              <label className="block text-xs sm:text-sm font-heading font-bold text-[#EEF0FF] uppercase tracking-wider mb-1.5">
-                Tên hiển thị của bạn
+              <label className={label} htmlFor="lobby-name">
+                Tên hiển thị
               </label>
               <input
+                id="lobby-name"
                 type="text"
                 placeholder="Ví dụ: Nguyễn Văn A"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 maxLength={24}
-                className="w-full h-12 px-4 bg-[#05060F] border border-[#262E66] rounded-xl text-[#EEF0FF] font-bold placeholder-[#6D75AD] focus:outline-none focus:border-[#F7C873]/70 focus:shadow-glow-yellow transition-all text-sm sm:text-base"
+                className={`${input} text-[15px]`}
               />
-            </div>
 
-            <div>
-              <span className="block text-xs sm:text-sm font-heading font-bold text-[#EEF0FF] uppercase tracking-wider mb-1.5">Ảnh đại diện</span>
-              <AvatarPicker value={avatar} onChange={chooseAvatar} />
-            </div>
+              <div className="mt-5">
+                <span className={label}>Ảnh đại diện</span>
+                <AvatarPicker value={avatar} onChange={chooseAvatar} />
+              </div>
 
-            <div className="pt-1">
-              <button
-                onClick={handleCreate}
-                disabled={isCreating}
-                className="w-full h-12 bg-[#F7C873] hover:bg-[#FBE0A8] text-[#05060F] font-heading font-extrabold rounded-xl border border-[#F7C873] shadow-glow-yellow hover:scale-[1.01] active:scale-95 transition-all text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Users size={18} className="stroke-[2.5]" />
-                <span>{isCreating ? 'Đang tạo phòng...' : 'Tạo phòng mới'}</span>
+              <button onClick={handleCreate} disabled={isCreating} className={`${btnPrimary} mt-6 w-full`}>
+                {isCreating ? 'Đang tạo phòng…' : 'Tạo phòng mới'}
               </button>
-            </div>
 
-            <div className="relative my-3 flex items-center justify-center">
-              <div className="border-t border-[#262E66] w-full" />
-              <span className="bg-[#0A0D22] px-3 text-xs text-[#6D75AD] uppercase font-heading font-bold absolute border border-[#262E66] rounded-md">
-                HOẶC
-              </span>
-            </div>
+              <div className="my-5 flex items-center gap-3 text-[13px] text-[#7C84BC]">
+                <span className="h-px flex-1 bg-[#EEF0FF]/[0.08]" />
+                hoặc vào phòng có sẵn
+                <span className="h-px flex-1 bg-[#EEF0FF]/[0.08]" />
+              </div>
 
-            <div className="space-y-2.5">
-              <div>
-                <label className="block text-xs sm:text-sm font-heading font-bold text-[#A6ACDB] uppercase tracking-wider mb-1.5">
-                  Mã phòng thi
+              <form onSubmit={(e) => handleJoin(e)} className="flex gap-2">
+                <label htmlFor="lobby-code" className="sr-only">
+                  Mã phòng
                 </label>
                 <input
+                  id="lobby-code"
                   type="text"
-                  placeholder="Nhập 6 ký tự (Ví dụ: ABC123)"
+                  placeholder="Mã phòng, ví dụ ABC123"
                   value={roomCodeInput}
                   onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase())}
                   maxLength={6}
-                  className="w-full h-12 px-4 bg-[#05060F] border border-[#262E66] rounded-xl text-[#EEF0FF] uppercase font-digital font-bold tracking-widest placeholder-[#6D75AD] placeholder:font-sans placeholder:text-sm placeholder:font-medium placeholder:tracking-normal placeholder:normal-case focus:outline-none focus:border-[#F7C873]/70 focus:shadow-glow-yellow transition-all text-base text-center tabular-nums"
+                  className={`${input} flex-1 min-w-0 font-digital text-base tracking-[0.12em] tabular-nums placeholder:font-sans placeholder:text-sm placeholder:tracking-normal`}
                 />
-              </div>
-
-              <button
-                onClick={handleJoin}
-                disabled={isJoining}
-                className="w-full h-12 bg-[#11163A] hover:bg-[#161B45] text-[#EEF0FF] font-heading font-extrabold rounded-xl border border-[#262E66] hover:border-[#F7C873]/60 hover:shadow-glow-yellow active:scale-95 transition-all text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>{isJoining ? 'Đang vào phòng...' : 'Vào phòng thi'}</span>
-              </button>
+                <button type="submit" disabled={isJoining} className={`${btnSecondary} shrink-0`}>
+                  {isJoining ? 'Đang vào…' : 'Vào phòng'}
+                </button>
+              </form>
             </div>
           </div>
+
+          {/* Cột phải: lộ trình bốn vòng lên đỉnh */}
+          <SummitRoute className="hidden lg:block" />
         </div>
       </div>
     );
@@ -279,7 +257,7 @@ export const Lobby: React.FC = () => {
       (p) => (p.role || 'player') === targetRole && p.seat === targetSeat && p.id !== myPlayer.id
     );
     if (isTaken) {
-      setSeatNotice('Vị trí ghế này đã có người ngồi, vui lòng chọn ghế trống khác.');
+      setSeatNotice('Ghế này đã có người ngồi, hãy chọn một ghế trống khác.');
       setTimeout(() => setSeatNotice(''), 3000);
       return;
     }
@@ -294,14 +272,14 @@ export const Lobby: React.FC = () => {
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const input = e.target;
-    const file = input.files?.[0];
+    const fileInput = e.target;
+    const file = fileInput.files?.[0];
     // Đặt lại ô chọn file để chọn lại đúng file đó (sau khi sửa trong Excel) vẫn có tác dụng
-    input.value = '';
+    fileInput.value = '';
     if (!file) return;
 
     setUploadOk(null);
-    setUploadStatus('Đang tải và xử lý bộ đề...');
+    setUploadStatus('Đang tải và xử lý bộ đề…');
     const formData = new FormData();
     formData.append('file', file);
     formData.append('roomCode', room.code);
@@ -343,198 +321,191 @@ export const Lobby: React.FC = () => {
     }
   };
 
+  const kickButton = (playerId: string, playerName: string, small = false) => (
+    <button
+      onClick={(e) => {
+        e.stopPropagation();
+        kickPlayer(playerId);
+      }}
+      title={`Mời ${playerName} ra khỏi phòng`}
+      aria-label={`Mời ${playerName} ra khỏi phòng`}
+      className={`absolute z-10 flex items-center justify-center rounded-md bg-[#141A44] border border-[#EEF0FF]/10 text-[#7C84BC] hover:text-[#E5484D] hover:border-[#E5484D]/40 transition-colors duration-150 cursor-pointer ${
+        small ? '-top-2 -right-2 w-5 h-5' : 'top-2 right-2 w-6 h-6'
+      }`}
+    >
+      <X size={small ? 12 : 14} strokeWidth={1.75} />
+    </button>
+  );
+
   return (
-    <div className="w-full h-full flex flex-col justify-between py-1.5 px-2 sm:px-3 max-w-5xl xl:max-w-6xl 2xl:max-w-7xl mx-auto overflow-hidden">
-      {/* Top Header Bar */}
-      <div className="hud w-full bg-[#0A0D22] border border-[#262E66] rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow-lg shrink-0">
-        <div className="flex items-center gap-4">
-          <h2 className="text-lg sm:text-xl lg:text-2xl font-display font-bold text-[#EEF0FF] tracking-[0.04em]">
-            SẢNH CHỜ TRẬN ĐẤU
-          </h2>
-          <div className="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-            <span className="hidden sm:inline font-heading font-bold uppercase text-[#A6ACDB]">Mã phòng:</span>
-            <span className="font-digital text-2xl sm:text-3xl lg:text-4xl font-bold tracking-widest text-[#05060F] bg-[#F7C873] px-3.5 py-0.5 rounded-xl border border-[#F7C873] shadow-glow-yellow tabular-nums">
-              {room.code}
-            </span>
-            <button
-              onClick={handleCopyCode}
-              className="p-2 rounded-xl bg-[#11163A] text-[#EEF0FF] hover:text-[#B9C0EA] border border-[#262E66] transition-all cursor-pointer active:scale-95"
-              title="Sao chép mã phòng"
-            >
-              {copied ? <Check size={16} className="text-[#43E6B5] stroke-[3]" /> : <Copy size={16} />}
-            </button>
-            <InviteLink roomCode={room.code} />
+    <div className="w-full h-full flex flex-col gap-4 py-3 px-2 sm:px-3 max-w-6xl xl:max-w-7xl mx-auto overflow-hidden text-[#EEF0FF]">
+      {/* Đầu trang: tên trang, mã phòng, vai trò */}
+      <div className="w-full flex flex-wrap items-end justify-between gap-x-6 gap-y-3 shrink-0">
+        <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
+          <div>
+            <p className="text-[13px] text-[#7C84BC]">Sảnh chờ</p>
+            <h2 className="font-sans text-xl sm:text-2xl font-medium leading-tight">Chuẩn bị trận đấu</h2>
+          </div>
+          <div className="flex items-end gap-3">
+            <div>
+              <p className="text-[13px] text-[#7C84BC]">Mã phòng</p>
+              <span className="block font-digital text-[28px] sm:text-[32px] leading-none font-medium tracking-[0.12em] text-[#F7C873] tabular-nums">
+                {room.code}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button onClick={handleCopyCode} className={`${btnSmall} w-8 !px-0 justify-center`} title="Sao chép mã phòng" aria-label="Sao chép mã phòng">
+                {copied ? <Check size={16} strokeWidth={1.75} className="text-[#4CC38A]" /> : <Copy size={16} strokeWidth={1.75} className="text-[#A6ACDB]" />}
+              </button>
+              <InviteLink roomCode={room.code} />
+            </div>
           </div>
         </div>
 
-        {/* Quick Role & Tip Info */}
-        <div className="flex items-center gap-2.5 text-xs sm:text-sm">
-          <div className="hidden md:flex items-center gap-1.5 text-[#A6ACDB] text-xs sm:text-sm">
-            <Info size={15} className="text-[#B9C0EA] shrink-0" />
-            <span>Bấm ô trống để đổi ghế</span>
-          </div>
-          {myRole === 'viewer' ? (
-            <span className="bg-[#B9C0EA]/15 text-[#B9C0EA] border border-[#B9C0EA]/40 px-3 py-1 rounded-full font-heading font-bold text-xs sm:text-sm shadow-glow-cyan">
-              Bạn: Khán giả {isHost ? '(Chủ phòng)' : ''}
-            </span>
-          ) : (
-            <span className="bg-[#F7C873]/15 text-[#F7C873] border border-[#F7C873]/40 px-3 py-1 rounded-full font-heading font-bold text-xs sm:text-sm shadow-glow-yellow">
-              Bạn: Thí sinh
-            </span>
-          )}
+        <div className="flex items-center gap-6 text-[13px] text-[#A6ACDB]">
+          <span className="hidden md:flex items-center gap-2">
+            <Info size={16} strokeWidth={1.5} className="text-[#7C84BC]" />
+            Bấm ô trống để đổi ghế
+          </span>
+          <span className="flex items-center gap-2">
+            <span className={`w-1.5 h-1.5 rounded-full ${myRole === 'viewer' ? 'bg-[#A6ACDB]' : 'bg-[#F7C873]'}`} />
+            {myRole === 'viewer' ? `Bạn là khán giả${isHost ? ', chủ phòng' : ''}` : `Bạn là thí sinh${isHost ? ', chủ phòng' : ''}`}
+          </span>
         </div>
       </div>
 
       {seatNotice && (
-        <div className="w-full my-1.5 p-2.5 bg-[#FF5D8F]/15 border border-[#FF5D8F]/50 rounded-xl text-[#FF5D8F] text-xs sm:text-sm font-bold shadow-glow-danger flex items-center justify-between shrink-0">
+        <div className="w-full px-4 py-2 bg-[#E5484D]/10 border border-[#E5484D]/30 rounded-lg text-[#F2A3A5] text-sm flex items-center justify-between gap-3 shrink-0">
           <span>{seatNotice}</span>
-          <button onClick={() => setSeatNotice('')} className="text-[#FF5D8F] hover:text-white">
-            <X size={15} />
+          <button onClick={() => setSeatNotice('')} className="text-[#F2A3A5] hover:text-[#EEF0FF] cursor-pointer" aria-label="Đóng thông báo">
+            <X size={16} strokeWidth={1.75} />
           </button>
         </div>
       )}
 
       {/* Luật chống gian lận: nhắc trước khi trận đấu bắt đầu */}
       {GAME_CONFIG.ANTI_CHEAT.ENABLED && (
-        <div
-          role="note"
-          className="w-full my-1.5 px-3 py-2 bg-[#FF5D8F]/10 border border-[#FF5D8F]/40 rounded-xl text-[#FFB6CF] text-xs sm:text-sm font-bold flex items-start gap-2 shrink-0"
-        >
-          <ShieldAlert size={16} className="text-[#FF5D8F] shrink-0 mt-0.5" />
+        <div role="note" className={`w-full px-4 py-3 ${card} rounded-xl text-[13px] leading-5 text-[#A6ACDB] flex items-start gap-3 shrink-0`}>
+          <ShieldAlert size={16} strokeWidth={1.5} className="text-[#7C84BC] shrink-0 mt-0.5" />
           <span>
-            <span className="text-[#FF5D8F] uppercase tracking-wide">Luật chống gian lận: </span>
+            <span className="text-[#EEF0FF] font-medium">Luật chống gian lận. </span>
             {ANTI_CHEAT_RULE} Cả phòng sẽ được thông báo mỗi lần vi phạm.
           </span>
         </div>
       )}
 
-      {/* Center Seats Area: Fitted neatly in the canvas */}
-      <div className="flex-1 min-h-0 flex flex-col justify-center gap-3 sm:gap-4 my-2 w-full">
-        {/* SECTION 1: 5 CONTESTANT SEATS */}
-        <div className="w-full">
-          <div className="flex items-center justify-between mb-2 px-1">
-            <h3 className="text-xs sm:text-sm lg:text-base uppercase font-heading font-black text-[#EEF0FF] tracking-wider flex items-center gap-2">
-              <Trophy size={18} className="text-[#F7C873]" />
-              <span>Bàn Thí Sinh (Thi đấu)</span>
-              <span className="bg-[#F7C873] text-[#05060F] px-2.5 py-0.5 rounded-full font-heading font-black text-xs sm:text-sm shadow-glow-yellow">
-                {contestants.length}/5
-              </span>
+      {/* Khu ghế ngồi */}
+      <div className="flex-1 min-h-0 flex flex-col justify-center gap-8 w-full">
+        {/* Bục thí sinh */}
+        <section className="w-full">
+          <div className="flex items-baseline justify-between mb-3 px-1">
+            <h3 className="font-sans text-[15px] font-medium flex items-baseline gap-2">
+              Thí sinh
+              <span className="font-digital text-[13px] text-[#7C84BC] tabular-nums">{contestants.length}/5</span>
             </h3>
-            <span className="text-xs sm:text-sm text-[#A6ACDB]">Trực tiếp thi đấu & tính điểm</span>
+            <span className="text-[13px] text-[#7C84BC]">Thi đấu và tính điểm</span>
           </div>
-          <div className="grid grid-cols-5 gap-2.5 sm:gap-3.5">
+          <div className="grid grid-cols-5 gap-2 sm:gap-3">
             {([1, 2, 3, 4, 5] as const).map((seatNum) => {
               const player = room.players.find((p) => (p.role || 'player') === 'player' && p.seat === seatNum);
-              const isMe = player && player.id === myPlayer.id;
+              const isMe = !!player && player.id === myPlayer.id;
+              const isEmpty = !player;
+
+              const c = SEAT_COLORS[seatNum - 1];
 
               return (
                 <div
                   key={`player-${seatNum}`}
-                  onClick={() => !player && handleSeatClick('player', seatNum)}
-                  className={`hud relative p-2.5 sm:p-3 rounded-2xl border flex flex-col items-center justify-center h-[104px] sm:h-[118px] lg:h-[128px] transition-all group ${
-                    player
-                      ? isMe
-                        ? 'bg-[#11163A] border-2 border-[#F7C873] shadow-glow-yellow scale-[1.02]'
-                        : 'bg-[#0A0D22] border-[#262E66]'
-                      : 'bg-[#05060F]/50 border-dashed border-[#262E66]/60 hover:border-[#F7C873] hover:bg-[#11163A]/70 hover:shadow-glow-yellow cursor-pointer'
+                  onClick={() => isEmpty && handleSeatClick('player', seatNum)}
+                  onKeyDown={(e) => isEmpty && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), handleSeatClick('player', seatNum))}
+                  role={isEmpty ? 'button' : undefined}
+                  tabIndex={isEmpty ? 0 : undefined}
+                  style={
+                    {
+                      '--seat': c,
+                      background: isEmpty ? `${c}12` : `linear-gradient(180deg, ${c}4D 0%, ${c}1F 100%)`,
+                      borderColor: isEmpty ? `${c}66` : isMe ? c : `${c}80`,
+                    } as React.CSSProperties
+                  }
+                  className={`group relative rounded-xl overflow-hidden flex flex-col transition-[border-color,filter] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--seat)] ${
+                    isEmpty ? 'border border-dashed hover:brightness-125 cursor-pointer' : isMe ? 'border-2' : 'border'
                   }`}
-                  title={player ? (isMe ? 'Vị trí của bạn' : player.name) : 'Bấm để đổi sang ghế thí sinh này'}
+                  title={player ? (isMe ? 'Vị trí của bạn' : player.name) : 'Bấm để ngồi vào ghế này'}
                 >
-                  {/* Host kick button */}
-                  {isHost && player && !isMe && (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        kickPlayer(player.id);
-                      }}
-                      title={`Mời ${player.name} ra khỏi phòng`}
-                      className="absolute top-2 right-2 p-1 rounded-md bg-[#FF5D8F]/20 hover:bg-[#FF5D8F] text-[#FF5D8F] hover:text-white border border-[#FF5D8F]/50 transition-all z-10"
+                  {/* Dải màu của ghế ở mép trên, như đèn bục trong trường quay */}
+                  {isHost && player && !isMe && kickButton(player.id, player.name)}
+
+                  {/* Thân bục: ảnh và tên */}
+                  <div className="flex flex-col items-center justify-center gap-2 px-2 h-[96px] sm:h-[120px] lg:h-[148px]">
+                    {player ? (
+                      <SeatAvatar player={player} color={c} isMe={isMe} onEdit={() => setAvatarModalOpen(true)} />
+                    ) : (
+                      <span className="w-11 h-11 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full border border-dashed" style={{ borderColor: `${c}80`, background: `${c}14` }} />
+                    )}
+                    <span
+                      className={`text-[13px] sm:text-sm text-center truncate max-w-full px-1 ${
+                        player ? (player.connected ? 'text-[#EEF0FF] font-medium' : 'text-[#A6ACDB]') : 'text-[#A6ACDB] group-hover:text-[#EEF0FF]'
+                      }`}
                     >
-                      <X size={13} className="stroke-[2.5]" />
-                    </button>
-                  )}
-
-                  {player ? (
-                    <SeatAvatar player={player} isMe={!!isMe} seatLabel={String(seatNum)} onEdit={() => setAvatarModalOpen(true)} accent="yellow" />
-                  ) : (
-                  <div
-                    className={`w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-xl flex items-center justify-center font-heading font-black text-sm sm:text-base lg:text-lg mb-1.5 border transition-all ${
-                      player
-                        ? isMe
-                          ? 'bg-[#F7C873] text-[#05060F] border-[#F7C873] shadow-glow-yellow'
-                          : 'bg-[#11163A] text-[#F7C873] border-[#F7C873]/40'
-                        : 'bg-[#080B1E] text-[#6D75AD] border-[#262E66] group-hover:border-[#F7C873]/60 group-hover:text-[#F7C873]'
-                    }`}
-                  >
-                    {seatNum}
+                      {player ? player.name : <span className="group-hover:hidden">Ghế trống</span>}
+                      {!player && <span className="hidden group-hover:inline">Ngồi vào đây</span>}
+                    </span>
                   </div>
-                  )}
 
-                  <span className="font-bold text-xs sm:text-sm md:text-base lg:text-lg text-center truncate max-w-full px-1 text-[#EEF0FF]">
-                    {player ? player.name : 'Ghế trống'}
-                  </span>
-
-                  {player ? (
-                    <span className="text-[11px] sm:text-xs font-medium flex items-center gap-1.5 mt-0.5">
-                      {room.hostId === player.id && (
-                        <span className="text-[#F7C873] font-heading font-bold">Host</span>
-                      )}
-                      {isMe && <span className="text-[#B9C0EA] font-heading font-bold">Bạn</span>}
-                      {!player.connected && <span className="text-[#FF5D8F] font-bold">Offline</span>}
+                  {/* Mặt trước bục: số ghế trên nền màu của ghế */}
+                  <div
+                    className={`h-9 sm:h-10 flex items-center justify-between px-3 ${isEmpty ? 'border-t border-dashed' : ''}`}
+                    style={isEmpty ? { borderColor: `${c}66` } : { background: c }}
+                  >
+                    <span className="font-digital text-base sm:text-lg font-medium leading-none tabular-nums" style={{ color: isEmpty ? c : '#05060F' }}>
+                      {String(seatNum).padStart(2, '0')}
                     </span>
-                  ) : (
-                    <span className="text-xs text-[#F7C873] opacity-0 group-hover:opacity-100 font-bold transition-opacity mt-0.5">
-                      + Chọn ghế
-                    </span>
-                  )}
+                    {player && (
+                      <span className="hidden sm:block text-xs font-medium text-right truncate text-[#05060F]">
+                        {!player.connected ? 'Mất kết nối' : isMe ? 'Bạn' : room.hostId === player.id ? 'Chủ phòng' : null}
+                      </span>
+                    )}
+                  </div>
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
 
-        {/* SECTION 2: GHẾ KHÁN GIẢ (nhỏ, kém nổi bật hơn ghế thí sinh) */}
-        <div className="w-full">
-          <div className="flex items-center justify-between mb-1.5 px-1">
-            <h3 className="text-[11px] sm:text-xs uppercase font-heading font-bold text-[#A6ACDB] tracking-wider flex items-center gap-1.5">
-              <Eye size={14} className="text-[#B9C0EA]/80" />
-              <span>Khán giả</span>
-              <span className="text-[#B9C0EA] font-heading font-black">
+        {/* Ghế khán giả: nhỏ hơn, kém nổi bật hơn bục thí sinh */}
+        <section className="w-full">
+          <div className="flex items-baseline justify-between mb-3 px-1">
+            <h3 className="font-sans text-sm font-medium text-[#A6ACDB] flex items-baseline gap-2">
+              Khán giả
+              <span className="font-digital text-[13px] text-[#7C84BC] tabular-nums">
                 {viewers.length}/{GAME_CONFIG.MAX_VIEWERS}
               </span>
             </h3>
-            <span className="text-[11px] sm:text-xs text-[#6D75AD]">Xem trực tiếp • Thả cảm xúc</span>
+            <span className="text-[13px] text-[#7C84BC]">Xem trực tiếp, thả cảm xúc, dự đoán</span>
           </div>
-          <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+          <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
             {Array.from({ length: GAME_CONFIG.MAX_VIEWERS }, (_, i) => i + 1).map((seatNum) => {
               const player = room.players.find((p) => p.role === 'viewer' && p.seat === seatNum);
-              const isMe = player && player.id === myPlayer.id;
+              const isMe = !!player && player.id === myPlayer.id;
+              const isEmpty = !player;
 
               return (
                 <div
                   key={`viewer-${seatNum}`}
-                  onClick={() => !player && handleSeatClick('viewer', seatNum)}
-                  className={`relative rounded-xl border flex flex-col items-center justify-center gap-0.5 h-[54px] sm:h-[60px] px-1 transition-all group ${
-                    player
-                      ? isMe
-                        ? 'bg-[#1D1A38] border-[#B9C0EA]/80'
-                        : 'bg-[#080B1E] border-[#262E66]/70'
-                      : 'bg-[#05060F]/40 border-dashed border-[#262E66]/50 hover:border-[#F7C873]/60/70 cursor-pointer'
+                  onClick={() => isEmpty && handleSeatClick('viewer', seatNum)}
+                  onKeyDown={(e) => isEmpty && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), handleSeatClick('viewer', seatNum))}
+                  role={isEmpty ? 'button' : undefined}
+                  tabIndex={isEmpty ? 0 : undefined}
+                  className={`group relative rounded-lg flex flex-col items-center justify-center gap-1 h-14 sm:h-[60px] px-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C873]/50 ${
+                    isEmpty
+                      ? 'border border-dashed border-[#EEF0FF]/[0.14] hover:border-[#F7C873]/40 cursor-pointer'
+                      : isMe
+                      ? 'bg-[#161C4A] border border-[#F7C873]/50'
+                      : 'bg-[#0A0D22]/90 border border-[#EEF0FF]/[0.08]'
                   }`}
                   title={player ? (isMe ? 'Vị trí của bạn (khán giả)' : `${player.name} (khán giả)`) : `Ghế khán giả ${seatNum}: bấm để chuyển sang`}
                 >
-                  {isHost && player && !isMe && (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        kickPlayer(player.id);
-                      }}
-                      title={`Mời ${player.name} ra khỏi phòng`}
-                      className="absolute -top-1.5 -right-1.5 p-0.5 rounded-full bg-[#2A0F24] hover:bg-[#FF5D8F] text-[#FF5D8F] hover:text-white border border-[#FF5D8F]/60 transition-all z-10"
-                    >
-                      <X size={10} className="stroke-[3]" />
-                    </button>
-                  )}
+                  {isHost && player && !isMe && kickButton(player.id, player.name, true)}
 
                   {player ? (
                     <>
@@ -546,118 +517,98 @@ export const Lobby: React.FC = () => {
                           if (isMe) setAvatarModalOpen(true);
                         }}
                         title={isMe ? 'Đổi ảnh đại diện' : undefined}
-                        className={isMe ? 'cursor-pointer hover:scale-110 transition-transform' : 'cursor-default'}
+                        className={isMe ? 'cursor-pointer rounded-full' : 'cursor-default'}
                       >
-                        <PlayerAvatar player={player} size={24} dimmed={!player.connected} className={`ring-1 ${isMe ? 'ring-[#B9C0EA]' : 'ring-[#262E66]'} sm:!w-7 sm:!h-7`} />
+                        <PlayerAvatar player={player} size={24} dimmed={!player.connected} className="sm:!w-7 sm:!h-7" />
                       </button>
-                      <span className={`w-full text-center truncate text-[10px] sm:text-[11px] font-bold leading-tight ${isMe ? 'text-[#B9C0EA]' : player.connected ? 'text-[#CDD2F2]' : 'text-[#6D75AD]'}`}>
+                      <span className={`w-full text-center truncate text-[11px] leading-tight ${isMe ? 'text-[#F7C873]' : player.connected ? 'text-[#A6ACDB]' : 'text-[#7C84BC]'}`}>
                         {player.name}
-                        {room.hostId === player.id ? ' · Host' : ''}
                       </span>
                     </>
                   ) : (
-                    <span className="flex items-center gap-0.5 text-[11px] font-heading font-bold text-[#6D75AD] group-hover:text-[#B9C0EA]">
-                      <Eye size={11} />
-                      {seatNum}
+                    <span className="font-digital text-[13px] text-[#7C84BC] group-hover:text-[#A6ACDB] tabular-nums">
+                      {String(seatNum).padStart(2, '0')}
                     </span>
                   )}
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
       </div>
 
       {/* Kết quả nạp bộ đề: hiện đầy đủ (nhiều dòng), không bị cắt */}
       {isHost && uploadStatus && (
         <div
           role="status"
-          className={`w-full my-1.5 px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold whitespace-pre-line max-h-32 overflow-y-auto shrink-0 flex items-start justify-between gap-2 ${
+          className={`w-full px-4 py-3 rounded-lg border text-[13px] leading-5 whitespace-pre-line max-h-32 overflow-y-auto shrink-0 flex items-start justify-between gap-3 ${
             uploadOk === false
-              ? 'bg-[#FF5D8F]/10 border-[#FF5D8F]/50 text-[#FFB6CF]'
+              ? 'bg-[#E5484D]/10 border-[#E5484D]/30 text-[#F2A3A5]'
               : uploadOk
-              ? 'bg-[#43E6B5]/10 border-[#43E6B5]/50 text-[#43E6B5]'
-              : 'bg-[#F7C873]/10 border-[#F7C873]/40 text-[#F7C873]'
+              ? 'bg-[#4CC38A]/10 border-[#4CC38A]/30 text-[#8FDCB5]'
+              : 'bg-[#0A0D22]/90 border-[#EEF0FF]/[0.08] text-[#A6ACDB]'
           }`}
         >
           <span className="min-w-0 break-words">{uploadStatus}</span>
-          <button onClick={() => setUploadStatus('')} className="shrink-0 opacity-80 hover:opacity-100" aria-label="Đóng thông báo">
-            <X size={14} />
+          <button onClick={() => setUploadStatus('')} className="shrink-0 opacity-70 hover:opacity-100 cursor-pointer" aria-label="Đóng thông báo">
+            <X size={16} strokeWidth={1.75} />
           </button>
         </div>
       )}
 
-      {/* Bottom Host / Waiting Control Bar */}
+      {/* Thanh điều khiển cuối trang */}
       {isHost ? (
-        <div className="w-full bg-[#0A0D22] border border-[#262E66] rounded-2xl px-4 py-2.5 sm:py-3 shadow-xl flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-heading font-bold text-[#EEF0FF]">
-              <Shield size={16} className="text-[#F7C873]" />
-              <span>Nạp đề:</span>
-            </div>
-            <a
-              href="/api/question-template"
-              download="olympia_bo_de_mau.xlsx"
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#11163A] hover:bg-[#161B45] text-[#EEF0FF] text-xs font-heading font-bold rounded-xl border border-[#262E66] hover:border-[#F7C873]/60 transition-all cursor-pointer"
-              title="Tải file mẫu Excel chuẩn"
-            >
-              <Download size={14} />
-              <span>Excel mẫu</span>
+        <div className={`w-full ${card} rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0`}>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[13px] text-[#A6ACDB] mr-1">Bộ đề</span>
+            <a href="/api/question-template" download="olympia_bo_de_mau.xlsx" className={btnSmall} title="Tải file Excel mẫu">
+              <Download size={16} strokeWidth={1.5} className="text-[#A6ACDB]" />
+              File mẫu
             </a>
-            <label className="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 bg-[#11163A] hover:bg-[#161B45] text-[#B9C0EA] text-xs font-heading font-bold rounded-xl border border-[#B9C0EA]/50 hover:border-[#F7C873]/60 transition-all">
-              <Upload size={14} />
-              <span>Nạp file (.xlsx / .json)</span>
+            <label className={btnSmall}>
+              <Upload size={16} strokeWidth={1.5} className="text-[#A6ACDB]" />
+              Nạp file .xlsx hoặc .json
               <input type="file" accept=".xlsx,.xls,.json" onChange={handleFileUpload} className="hidden" />
             </label>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-[#A6ACDB]">
-              Thí sinh:{' '}
-              <strong className={connectedContestants.length >= 2 ? 'text-[#43E6B5]' : 'text-[#F7C873]'}>
+          <div className="flex items-center gap-4">
+            <span className="text-[13px] text-[#7C84BC]">
+              Thí sinh trực tuyến{' '}
+              <span className={`font-digital tabular-nums ${connectedContestants.length >= GAME_CONFIG.MIN_PLAYERS_FOR_TEST ? 'text-[#EEF0FF]' : 'text-[#A6ACDB]'}`}>
                 {connectedContestants.length}/{GAME_CONFIG.MIN_PLAYERS_FOR_TEST}
-              </strong>
+              </span>
             </span>
-            <button
-              onClick={startGame}
-              disabled={!canStart}
-              className={`px-6 py-2.5 rounded-xl font-heading font-extrabold uppercase tracking-wider text-xs sm:text-sm flex items-center gap-2 border transition-all ${
-                canStart
-                  ? 'bg-[#F7C873] hover:bg-[#FBE0A8] text-[#05060F] border-[#F7C873] shadow-glow-yellow hover:scale-105 active:scale-95 cursor-pointer'
-                  : 'bg-[#11163A] text-[#6D75AD] border-[#262E66] cursor-not-allowed'
-              }`}
-            >
-              <Play size={16} fill="currentColor" />
-              <span>Bắt đầu trận đấu</span>
+            <button onClick={startGame} disabled={!canStart} className={canStart ? btnPrimary : `${btnSecondary} !cursor-not-allowed text-[#7C84BC]`}>
+              <Play size={16} strokeWidth={1.75} />
+              Bắt đầu trận đấu
             </button>
           </div>
         </div>
       ) : (
-        <div className="w-full bg-[#0A0D22] border border-[#262E66] rounded-2xl px-4 py-2.5 text-center text-xs sm:text-sm font-heading font-bold text-[#A6ACDB] shadow-lg shrink-0 flex items-center justify-center gap-2">
-          <span>Đang chờ chủ phòng bắt đầu trận đấu…</span>
-          {myRole === 'viewer' && (
-            <span className="text-[#B9C0EA] bg-[#B9C0EA]/10 px-2.5 py-0.5 rounded-md border border-[#B9C0EA]/30">
-              (Bạn đang ở vị trí Người theo dõi)
-            </span>
-          )}
+        <div className={`w-full ${card} rounded-xl px-4 h-12 text-[13px] text-[#A6ACDB] shrink-0 flex items-center justify-center gap-2`}>
+          Đang chờ chủ phòng bắt đầu trận đấu
+          {myRole === 'viewer' && <span className="text-[#7C84BC]">· bạn đang xem với tư cách khán giả</span>}
         </div>
       )}
 
       {avatarModalOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setAvatarModalOpen(false)}
-        >
+        <div className="fixed inset-0 z-50 bg-[#05060F]/80 flex items-center justify-center p-4" onClick={() => setAvatarModalOpen(false)}>
           <div
             role="dialog"
             aria-label="Đổi ảnh đại diện"
-            className="w-full max-w-sm bg-[#0A0D22] border-2 border-[#262E66] rounded-3xl hud p-5 shadow-2xl text-[#EEF0FF]"
+            className={`rx-fade-up w-full max-w-sm ${card} rounded-2xl p-5 text-[#EEF0FF]`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="font-heading font-black uppercase tracking-wider text-sm">Đổi ảnh đại diện</h3>
-              <button type="button" onClick={() => setAvatarModalOpen(false)} aria-label="Đóng" className="p-1 rounded-md hover:bg-[#11163A] cursor-pointer">
-                <X size={16} />
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-sans font-medium text-[15px]">Đổi ảnh đại diện</h3>
+              <button
+                type="button"
+                onClick={() => setAvatarModalOpen(false)}
+                aria-label="Đóng"
+                className="w-8 h-8 flex items-center justify-center rounded-lg text-[#A6ACDB] hover:bg-[#141A44] hover:text-[#EEF0FF] cursor-pointer transition-colors duration-150"
+              >
+                <X size={16} strokeWidth={1.75} />
               </button>
             </div>
             <AvatarPicker
@@ -674,25 +625,19 @@ export const Lobby: React.FC = () => {
   );
 };
 
-/** Ảnh đại diện trong ô ghế ở Sảnh chờ, kèm số ghế; ảnh của chính mình bấm được để đổi. */
+/** Ảnh đại diện trên bục thí sinh, viền theo màu ghế; ảnh của chính mình bấm được để đổi. */
 const SeatAvatar: React.FC<{
   player: { avatar?: string; name: string; connected: boolean };
+  color: string;
   isMe: boolean;
-  seatLabel: string;
-  accent: 'yellow' | 'cyan';
   onEdit: () => void;
-}> = ({ player, isMe, seatLabel, accent, onEdit }) => {
-  const ring = accent === 'yellow' ? 'ring-[#F7C873]' : 'ring-[#B9C0EA]';
-  const badge = accent === 'yellow' ? 'bg-[#F7C873]' : 'bg-[#B9C0EA]';
-  const content = (
-    <>
-      <PlayerAvatar player={player} size={44} dimmed={!player.connected} className={`ring-2 ${isMe ? ring : 'ring-[#262E66]'} sm:!w-12 sm:!h-12 lg:!w-14 lg:!h-14`} />
-      <span className={`absolute -bottom-1 -right-2 ${badge} text-[#05060F] text-[10px] font-heading font-black px-1.5 rounded-full leading-4 whitespace-nowrap`}>
-        {seatLabel}
-      </span>
-    </>
+}> = ({ player, color, isMe, onEdit }) => {
+  const img = (
+    <span className="inline-flex rounded-full p-[3px]" style={{ background: player.connected ? color : '#7C84BC' }}>
+      <PlayerAvatar player={player} size={44} dimmed={!player.connected} className="block bg-[#05060F] sm:!w-12 sm:!h-12 lg:!w-14 lg:!h-14" />
+    </span>
   );
-  if (!isMe) return <div className="relative mb-1.5">{content}</div>;
+  if (!isMe) return img;
   return (
     <button
       type="button"
@@ -701,9 +646,9 @@ const SeatAvatar: React.FC<{
         onEdit();
       }}
       title="Đổi ảnh đại diện"
-      className="relative mb-1.5 cursor-pointer hover:scale-110 active:scale-95 transition-transform"
+      className="rounded-full cursor-pointer active:scale-[0.97] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C873]/50"
     >
-      {content}
+      {img}
     </button>
   );
 };

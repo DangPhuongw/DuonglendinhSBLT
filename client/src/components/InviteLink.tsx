@@ -68,38 +68,38 @@ export const InviteLink: React.FC<{ roomCode: string }> = ({ roomCode }) => {
   };
 
   const btn =
-    'h-9 px-2.5 rounded-xl bg-[#11163A] text-[#EEF0FF] hover:text-[#7CB4FF] border border-[#262E66] hover:border-[#7CB4FF]/60 transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 text-xs font-heading font-bold';
+    'h-8 px-3 rounded-lg bg-[#141A44] hover:bg-[#1B2255] text-[#EEF0FF] border border-[#EEF0FF]/10 transition-colors duration-150 cursor-pointer flex items-center gap-2 text-[13px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C873]/40';
 
   return (
     <div className="relative flex items-center gap-1.5" ref={popRef}>
       <button onClick={handleCopy} className={btn} title={`Sao chép link mời: ${url}`}>
-        {copied ? <Check size={15} className="text-[#43E6B5] stroke-[3]" /> : <Link2 size={15} />}
+        {copied ? <Check size={16} strokeWidth={1.75} className="text-[#4CC38A]" /> : <Link2 size={16} strokeWidth={1.5} className="text-[#A6ACDB]" />}
         <span className="hidden sm:inline">{copied ? 'Đã chép link' : 'Link mời'}</span>
       </button>
       <button
         onClick={() => setQrOpen((v) => !v)}
-        className={`${btn} ${qrOpen ? 'text-[#7CB4FF] border-[#7CB4FF]/60' : ''}`}
+        className={`${btn} ${qrOpen ? 'border-[#EEF0FF]/25' : ''}`}
         title="Hiện mã QR để quét bằng điện thoại"
         aria-expanded={qrOpen}
       >
-        <QrCode size={15} />
+        <QrCode size={16} strokeWidth={1.5} className="text-[#A6ACDB]" />
         <span className="hidden sm:inline">QR</span>
       </button>
 
       {qrOpen && (
-        <div className="fixed inset-x-0 top-24 mx-auto sm:absolute sm:inset-x-auto sm:mx-0 sm:right-0 sm:top-11 z-50 w-[200px] bg-[#0A0D22] border border-[#262E66] rounded-2xl p-3 shadow-[0_12px_40px_rgba(0,0,0,0.7)] rx-pop">
+        <div className="fixed inset-x-0 top-24 mx-auto sm:absolute sm:inset-x-auto sm:mx-0 sm:right-0 sm:top-11 z-50 w-[200px] bg-[#0A0D22]/90 border border-[#EEF0FF]/10 rounded-xl p-3 shadow-[0_12px_32px_rgba(0,0,0,0.5)] rx-fade-up">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#A6ACDB]">Quét để vào phòng</span>
-            <button onClick={() => setQrOpen(false)} className="text-[#6D75AD] hover:text-[#EEF0FF] cursor-pointer" aria-label="Đóng mã QR">
-              <X size={14} />
+            <span className="text-[13px] text-[#A6ACDB]">Quét để vào phòng</span>
+            <button onClick={() => setQrOpen(false)} className="text-[#7C84BC] hover:text-[#EEF0FF] cursor-pointer" aria-label="Đóng mã QR">
+              <X size={16} strokeWidth={1.75} />
             </button>
           </div>
           {qrSrc ? (
-            <img src={qrSrc} alt={`Mã QR vào phòng ${roomCode}`} width={176} height={176} className="rounded-lg w-[176px] h-[176px]" />
+            <img src={qrSrc} alt={`Mã QR vào phòng ${roomCode}`} width={176} height={176} className="rounded w-[176px] h-[176px]" />
           ) : (
-            <div className="w-[176px] h-[176px] rounded-lg bg-[#11163A] flex items-center justify-center text-xs text-[#6D75AD]">Đang tạo mã...</div>
+            <div className="w-[176px] h-[176px] rounded bg-[#141A44] flex items-center justify-center text-xs text-[#7C84BC]">Đang tạo mã…</div>
           )}
-          <div className="mt-2 text-center font-digital font-bold tracking-widest text-[#F7C873]">{roomCode}</div>
+          <div className="mt-2 text-center font-digital font-medium tracking-[0.12em] text-[#F7C873] tabular-nums">{roomCode}</div>
         </div>
       )}
     </div>

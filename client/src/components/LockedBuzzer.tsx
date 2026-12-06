@@ -43,9 +43,9 @@ export const LockedBuzzer: React.FC<{
   return (
     <div ref={ringRef} className="w-24 h-24 sm:w-36 sm:h-36 rounded-full p-1" role="img" aria-label="Chuông đang khóa">
       <div className="w-full h-full rounded-full bg-[#0A0D22] flex flex-col items-center justify-center gap-0.5 cursor-not-allowed select-none">
-        <Lock size={20} className="text-[#6D75AD]" />
-        <span ref={numberRef} className="font-digital font-bold text-2xl sm:text-4xl tabular-nums text-[#EEF0FF] leading-none" />
-        <span className="text-[10px] sm:text-xs font-heading font-bold uppercase tracking-widest text-[#6D75AD]">
+        <Lock size={20} className="text-[#7C84BC]" />
+        <span ref={numberRef} className="font-digital font-medium text-2xl sm:text-4xl tabular-nums text-[#EEF0FF] leading-none" />
+        <span className="text-[10px] sm:text-xs font-heading font-medium text-[#7C84BC]">
           Chuông đang khóa
         </span>
       </div>

@@ -7,7 +7,7 @@ import { downgradePerf, getPerfTier, onPerfTierChange, PerfTier } from '../utils
  *  2. Dải ngân hà chéo: quầng bụi sao vẽ một lần lên canvas
  *  3. Hàng nghìn sao xa li ti (vẽ một lần), dày hơn trong dải ngân hà
  *  4. Lớp động: sao lấp lánh, sao trôi qua màn hình, vài sao sáng có tia chữ thập, sao băng
- *  5. Lưới kỹ thuật mờ, vignette, hạt nhiễu phim
+ *  5. Vignette, hạt nhiễu phim (không có lưới ô)
  *
  * Tối ưu cho máy yếu / điện thoại:
  *  - Có hai mức (xem utils/perf.ts). Mức 'low': độ phân giải 1x, ít sao hơn, 20 khung hình/giây,
@@ -477,7 +477,6 @@ export const GalaxyBackground: React.FC = React.memo(() => {
           <canvas ref={liveRef} className="absolute left-0 top-0" />
         </div>
       </div>
-      <div className="galaxy-grid absolute inset-0" />
       <div className="galaxy-vignette absolute inset-0" />
       {!lite && <div className="galaxy-grain absolute inset-0" />}
     </div>

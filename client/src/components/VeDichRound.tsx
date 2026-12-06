@@ -91,12 +91,12 @@ export const VeDichRound: React.FC = () => {
   if (subPhase === 'CHOOSE_PACKAGE') {
     return (
       <div className="w-full max-w-2xl mx-auto flex flex-col items-center justify-center h-full max-h-full py-1 px-2 overflow-hidden text-center">
-        <div className="w-full bg-[#0A0D22] border border-[#262E66] rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col items-center">
-          <span className="text-xs uppercase font-heading font-black bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-full border border-[#F7C873]/40 shadow-glow-yellow mb-2">
-            Lượt thi Về Đích
+        <div className="w-full bg-[#0A0D22] border border-[#EEF0FF]/10 rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col items-center">
+          <span className="text-xs font-heading font-semibold bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-full border border-[#F7C873]/40 shadow-glow-yellow mb-2">
+            Lượt thi về đích
           </span>
           <PlayerAvatar player={activePlayer} size={64} className="ring-2 ring-[#F7C873] shadow-glow-yellow mb-1.5" />
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#EEF0FF] mb-1.5">
+          <h2 className="text-2xl sm:text-3xl font-display font-medium text-[#EEF0FF] mb-1.5">
             {activePlayer?.name}
           </h2>
           <p className="text-xs sm:text-sm text-[#A6ACDB] font-medium mb-3">
@@ -111,14 +111,14 @@ export const VeDichRound: React.FC = () => {
                 key={pkg}
                 onClick={() => isMyTurn && choosePackage(pkg as any)}
                 disabled={!isMyTurn}
-                className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col items-center gap-1 ${
+                className={`p-4 sm:p-5 rounded-2xl border transition-[color,background-color,border-color,opacity,transform] flex flex-col items-center gap-1 ${
                   isMyTurn
-                    ? 'bg-[#11163A] hover:border-[#F7C873] hover:shadow-glow-yellow hover:scale-105 active:scale-95 border-[#262E66] cursor-pointer'
-                    : 'bg-[#11163A]/40 opacity-50 cursor-default border-[#262E66]/40 text-[#6D75AD]'
+                    ? 'bg-[#11163A] hover:border-[#F7C873] hover:shadow-glow-yellow active:scale-[0.97] border-[#EEF0FF]/10 cursor-pointer'
+                    : 'bg-[#11163A]/40 opacity-50 cursor-default border-[#EEF0FF]/10/40 text-[#7C84BC]'
                 }`}
               >
-                <span className="text-2xl sm:text-3xl font-digital font-bold text-[#F7C873] tabular-nums">{pkg} ĐIỂM</span>
-                <span className="text-xs sm:text-sm text-[#A6ACDB] font-digital font-bold mt-1">
+                <span className="text-2xl sm:text-3xl font-digital font-medium text-[#F7C873] tabular-nums">{pkg} điểm</span>
+                <span className="text-xs sm:text-sm text-[#A6ACDB] font-digital font-medium mt-1">
                   {pkg === 40
                     ? '10 - 10 - 20'
                     : pkg === 60
@@ -130,7 +130,7 @@ export const VeDichRound: React.FC = () => {
           </div>
 
           {!isMyTurn && (
-            <div className="mt-4 px-4 py-2 bg-[#11163A] rounded-xl border border-[#B9C0EA]/30 text-xs sm:text-sm text-[#B9C0EA] font-heading font-bold animate-pulse">
+            <div className="mt-4 px-4 py-2 bg-[#11163A] rounded-xl border border-[#B9C0EA]/30 text-xs sm:text-sm text-[#B9C0EA] font-heading font-medium">
               Thí sinh đang suy nghĩ và chọn gói câu hỏi...
             </div>
           )}
@@ -147,11 +147,11 @@ export const VeDichRound: React.FC = () => {
 
     return (
       <div className="w-full max-w-2xl mx-auto flex flex-col items-center justify-center h-full max-h-full py-1 px-2 overflow-hidden text-center animate-in zoom-in-95 duration-300">
-        <div className="w-full bg-[#0A0D22] border-2 border-[#F7C873] rounded-3xl hud hud-gold p-6 sm:p-8 shadow-glow-yellow flex flex-col items-center">
-          <span className="text-xs uppercase font-heading font-black bg-[#F7C873]/20 text-[#F7C873] px-4 py-1.5 rounded-full border border-[#F7C873]/50 shadow-glow-yellow mb-3">
-            LỰA CHỌN GÓI CÂU HỎI VỀ ĐÍCH
+        <div className="w-full bg-[#0A0D22] border-2 border-[#F7C873] rounded-3xl p-6 sm:p-8 shadow-glow-yellow flex flex-col items-center">
+          <span className="text-xs font-heading font-semibold bg-[#F7C873]/20 text-[#F7C873] px-4 py-1.5 rounded-full border border-[#F7C873]/50 shadow-glow-yellow mb-3">
+            Chọn gói câu hỏi về đích
           </span>
-          <h2 className="text-2xl sm:text-4xl font-display font-bold text-[#EEF0FF] mb-2">
+          <h2 className="text-2xl sm:text-4xl font-display font-medium text-[#EEF0FF] mb-2">
             {playerName}
           </h2>
           <div className="text-sm sm:text-base text-[#A6ACDB] font-medium mb-4">
@@ -159,14 +159,14 @@ export const VeDichRound: React.FC = () => {
           </div>
 
           <div className="flex flex-col items-center gap-2 bg-[#11163A] px-8 py-5 rounded-2xl border border-[#F7C873]/60 shadow-glow-yellow">
-            <span className="text-4xl sm:text-5xl font-digital font-bold text-[#F7C873]">
-              {pkg} ĐIỂM
+            <span className="text-4xl sm:text-5xl font-digital font-medium text-[#F7C873]">
+              {pkg} điểm
             </span>
             <div className="flex items-center gap-2 mt-2">
               {pointsList.map((pts: number, idx: number) => (
                 <span
                   key={idx}
-                  className="px-3.5 py-1.5 bg-[#05060F] border border-[#262E66] rounded-lg text-xs sm:text-sm font-digital font-bold text-[#B9C0EA]"
+                  className="px-3.5 py-1.5 bg-[#05060F] border border-[#EEF0FF]/10 rounded-lg text-xs sm:text-sm font-digital font-medium text-[#B9C0EA]"
                 >
                   Câu {idx + 1}: {pts}đ
                 </span>
@@ -174,7 +174,7 @@ export const VeDichRound: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#43E6B5] font-heading font-bold mt-5 animate-pulse flex items-center gap-1.5">
+          <p className="text-xs sm:text-sm text-[#43E6B5] font-heading font-medium mt-5 flex items-center gap-1.5">
             <Trophy size={16} />
             <span>Chuẩn bị bước vào các câu hỏi...</span>
           </p>
@@ -187,13 +187,13 @@ export const VeDichRound: React.FC = () => {
   if (subPhase === 'STAR_DECISION') {
     return (
       <div className="w-full max-w-2xl mx-auto flex flex-col items-center justify-center h-full max-h-full py-1 px-2 overflow-hidden text-center">
-        <div className="w-full bg-[#0A0D22] border border-[#262E66] rounded-3xl hud p-5 sm:p-6 shadow-2xl flex flex-col items-center">
-          <span className="text-xs uppercase font-heading font-black bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-full border border-[#F7C873]/40 shadow-glow-yellow mb-2">
+        <div className="w-full bg-[#0A0D22] border border-[#EEF0FF]/10 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col items-center">
+          <span className="text-xs font-heading font-semibold bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-full border border-[#F7C873]/40 shadow-glow-yellow mb-2">
             Câu hỏi {questionIndex + 1} ({questionPoints} Điểm) - {activePlayer?.name}
           </span>
-          <h2 className="text-xl sm:text-2xl font-display font-bold text-[#EEF0FF] mb-1.5">Quyết định Ngôi sao hy vọng</h2>
+          <h2 className="text-xl sm:text-2xl font-display font-medium text-[#EEF0FF] mb-1.5">Quyết định Ngôi sao hy vọng</h2>
           <p className="text-xs sm:text-sm text-[#A6ACDB] font-medium mb-3">
-            Mỗi thí sinh chỉ được sử dụng 1 lần trong cả vòng Về Đích.
+            Mỗi thí sinh chỉ được sử dụng 1 lần trong cả vòng Về đích.
           </p>
 
           <CountdownTimer
@@ -207,20 +207,20 @@ export const VeDichRound: React.FC = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => setHopeStar(true)}
-                className="px-6 py-3 bg-[#F7C873] hover:bg-[#FBE0A8] text-[#05060F] font-heading font-black rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 border border-[#F7C873] shadow-glow-yellow hover:scale-105 active:scale-95 cursor-pointer transition-all"
+                className="px-6 py-3 bg-[#F7C873] hover:bg-[#FBE0A8] text-[#05060F] font-heading font-semibold rounded-xl text-xs sm:text-sm flex items-center gap-2 border border-[#F7C873] shadow-glow-yellow active:scale-[0.97] cursor-pointer transition-[color,background-color,border-color,opacity,transform]"
               >
                 <Star size={16} className="fill-[#05060F] text-[#05060F]" />
                 <span>Đặt Ngôi sao hy vọng</span>
               </button>
               <button
                 onClick={() => setHopeStar(false)}
-                className="px-6 py-3 bg-[#11163A] hover:bg-[#161B45] text-[#EEF0FF] font-heading font-black rounded-xl text-xs sm:text-sm uppercase tracking-wider border border-[#262E66] transition-all cursor-pointer"
+                className="px-6 py-3 bg-[#11163A] hover:bg-[#161B45] text-[#EEF0FF] font-heading font-semibold rounded-xl text-xs sm:text-sm border border-[#EEF0FF]/10 transition-[color,background-color,border-color,opacity,transform] cursor-pointer"
               >
                 Không dùng
               </button>
             </div>
           ) : (
-            <div className="text-xs sm:text-sm text-[#A6ACDB] font-medium italic bg-[#05060F] p-3 rounded-xl border border-[#262E66]">
+            <div className="text-xs sm:text-sm text-[#A6ACDB] font-medium italic bg-[#05060F] p-3 rounded-xl border border-[#EEF0FF]/10">
               {myPlayer.starUsed
                 ? 'Thí sinh đã sử dụng Ngôi sao hy vọng trước đó.'
                 : 'Đang chờ thí sinh đưa ra quyết định...'}
@@ -236,24 +236,24 @@ export const VeDichRound: React.FC = () => {
       {/* Header */}
       <div className="w-full flex items-center justify-between mb-2.5 px-1 gap-2 flex-wrap">
         <div className="flex items-center gap-2">
-          <span className="text-xs sm:text-sm lg:text-base font-heading font-black uppercase tracking-wider bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1.5 rounded-xl border border-[#F7C873]/40 shadow-glow-yellow flex items-center gap-2">
+          <span className="text-xs sm:text-sm lg:text-base font-heading font-semibold bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1.5 rounded-xl border border-[#F7C873]/40 shadow-glow-yellow flex items-center gap-2">
             <Trophy size={16} />
-            <span>Về Đích - {activePlayer?.name}</span>
+            <span>Về đích · {activePlayer?.name}</span>
             {room.state.chosenPackage && (
-              <span className="text-[#B9C0EA] font-digital font-bold">
+              <span className="text-[#B9C0EA] font-digital font-medium">
                 (Gói {room.state.chosenPackage}đ: {(room.state.chosenPackagePointsList || [10, 10, 20]).join('-')}đ)
               </span>
             )}
             <span className="text-[#EEF0FF]">| Câu {questionIndex + 1}/3 ({questionPoints}đ)</span>
           </span>
           {room.state.hopeStarActive && (
-            <span className="flex items-center gap-1.5 text-xs sm:text-sm bg-[#F7C873] text-[#05060F] font-heading font-black px-3 py-1 rounded-full shadow-glow-yellow animate-pulse">
+            <span className="flex items-center gap-1.5 text-xs sm:text-sm bg-[#F7C873] text-[#05060F] font-heading font-semibold px-3 py-1 rounded-full shadow-glow-yellow">
               <Star size={14} className="fill-[#05060F] text-[#05060F]" />
-              <span>NGÔI SAO HY VỌNG</span>
+              <span>Ngôi sao hy vọng</span>
             </span>
           )}
         </div>
-        <span className="text-xs sm:text-sm text-[#A6ACDB] font-digital font-bold bg-[#11163A] border border-[#262E66] px-3.5 py-1 rounded-xl tabular-nums">
+        <span className="text-xs sm:text-sm text-[#A6ACDB] font-digital font-medium bg-[#11163A] border border-[#EEF0FF]/10 px-3.5 py-1 rounded-xl tabular-nums">
           20s
         </span>
       </div>
@@ -276,9 +276,9 @@ export const VeDichRound: React.FC = () => {
         <div className="w-full flex flex-col items-center my-2.5">
           {isViewer ? (
             <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#11163A] border-2 border-[#B9C0EA]/50 shadow-glow-cyan flex flex-col items-center justify-center gap-1 p-3 text-center">
-              <Eye size={28} className="text-[#B9C0EA] animate-pulse" />
-              <span className="font-heading font-black text-xs sm:text-sm uppercase tracking-wider text-[#B9C0EA]">
-                KHÁN GIẢ
+              <Eye size={28} className="text-[#B9C0EA]" />
+              <span className="font-heading font-semibold text-xs sm:text-sm text-[#B9C0EA]">
+                Khán giả
               </span>
               <span className="text-xs text-[#A6ACDB] leading-tight">
                 Chờ thí sinh bấm chuông
@@ -293,19 +293,19 @@ export const VeDichRound: React.FC = () => {
           ) : !isMyTurn ? (
             <button
               onClick={buzz}
-              className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-[#FF5D8F] hover:bg-[#FF7FA6] border-4 border-[#FF5D8F] shadow-glow-danger-lg flex flex-col items-center justify-center gap-1.5 buzzer-active cursor-pointer active:scale-95 transition-transform"
+              className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-[#FF5D8F] hover:bg-[#FF7FA6] border-4 border-[#FF5D8F] shadow-glow-danger-lg flex flex-col items-center justify-center gap-1.5 buzzer-active cursor-pointer active:scale-[0.97] transition-transform"
             >
-              <Bell size={32} className="text-white animate-bounce" />
-              <span className="font-heading font-black text-white text-xs sm:text-sm tracking-wider uppercase">
-                GIÀNH QUYỀN
+              <Bell size={32} className="text-white" />
+              <span className="font-heading font-semibold text-white text-xs sm:text-sm">
+                Giành quyền
               </span>
-              <kbd className="hidden sm:inline-flex items-center justify-center mt-1 px-3.5 py-1 rounded-lg bg-white text-[#C2306A] font-heading font-black text-base tracking-[0.25em] shadow-[0_3px_0_rgba(0,0,0,0.45)] ring-2 ring-black/20">
+              <kbd className="hidden sm:inline-flex items-center justify-center mt-1 px-3.5 py-1 rounded-lg bg-white text-[#C2306A] font-heading font-semibold text-base shadow-[0_3px_0_rgba(0,0,0,0.45)] ring-2 ring-black/20">
                 SPACE
               </kbd>
             </button>
           ) : (
-            <div className="text-xs sm:text-sm text-[#FF5D8F] font-bold p-3 bg-[#FF5D8F]/10 rounded-xl border border-[#FF5D8F]/40 shadow-glow-danger text-center">
-              Bạn chưa có câu trả lời chính xác. Các thí sinh khác đang có 5s giành quyền!
+            <div className="text-xs sm:text-sm text-[#FF5D8F] font-medium p-3 bg-[#FF5D8F]/10 rounded-xl border border-[#FF5D8F]/40 shadow-glow-danger text-center">
+              Bạn chưa có câu trả lời chính xác. Các thí sinh khác có 5 giây giành quyền
             </div>
           )}
         </div>
@@ -313,22 +313,22 @@ export const VeDichRound: React.FC = () => {
 
       {/* Steal buzzer winner notice */}
       {subPhase === 'STEAL_ANSWER' && room.state.buzzerLockedBy && (
-        <div className="w-full p-2.5 mb-2 bg-[#F7C873]/20 border border-[#F7C873] rounded-xl text-center text-xs sm:text-sm font-heading font-bold text-[#F7C873] shadow-glow-yellow animate-bounce">
-          <PlayerAvatar player={room.players.find((p) => p.id === room.state.buzzerLockedBy)} size={26} className="inline-block align-middle mx-1" /> {room.players.find((p) => p.id === room.state.buzzerLockedBy)?.name || buzzWinner?.winnerName} đã giành quyền trả lời câu hỏi!
+        <div className="w-full p-2.5 mb-2 bg-[#F7C873]/20 border border-[#F7C873] rounded-xl text-center text-xs sm:text-sm font-heading font-medium text-[#F7C873] shadow-glow-yellow">
+          <PlayerAvatar player={room.players.find((p) => p.id === room.state.buzzerLockedBy)} size={26} className="inline-block align-middle mx-1" /> {room.players.find((p) => p.id === room.state.buzzerLockedBy)?.name || buzzWinner?.winnerName} đã giành quyền trả lời câu hỏi
         </div>
       )}
 
       {/* Question Card */}
       {currentQ && (
-        <div className="w-full bg-[#11163A] border border-[#262E66] rounded-3xl hud p-5 sm:p-6 shadow-xl">
+        <div className="w-full bg-[#11163A] border border-[#EEF0FF]/10 rounded-3xl p-5 sm:p-6 shadow-xl">
           <div className="flex items-center justify-between gap-2 mb-2.5">
-            <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-wider bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-lg border border-[#F7C873]/40 shadow-glow-yellow">
-              Câu hỏi Về Đích ({questionPoints} điểm)
+            <span className="text-xs sm:text-sm font-heading font-semibold bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-lg border border-[#F7C873]/40 shadow-glow-yellow">
+              Câu hỏi về đích · {questionPoints} điểm
             </span>
             <QuestionSpeakerButton question={currentQ} autoRead={subPhase === 'QUESTION'} />
           </div>
 
-          <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#EEF0FF] mb-3.5 leading-relaxed">
+          <p className="text-lg sm:text-xl md:text-2xl font-medium text-[#EEF0FF] mb-3.5 leading-relaxed">
             {currentQ.prompt}
           </p>
 
@@ -345,11 +345,11 @@ export const VeDichRound: React.FC = () => {
                 }
                 value={inputAnswer}
                 onChange={(e) => setInputAnswer(e.target.value)}
-                className="flex-1 px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#05060F] border border-[#262E66] rounded-xl text-[#EEF0FF] uppercase placeholder-[#6D75AD] focus:outline-none focus:border-[#F7C873]/70 focus:shadow-glow-yellow text-xs sm:text-sm md:text-base font-heading font-bold tracking-wider transition-all"
+                className="flex-1 px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#05060F] border border-[#EEF0FF]/10 rounded-xl text-[#EEF0FF] uppercase placeholder-[#7C84BC] focus:outline-none focus:border-[#F7C873]/70 focus:shadow-glow-yellow text-xs sm:text-sm md:text-base font-heading font-medium tracking-wider transition-[color,background-color,border-color,opacity,transform]"
               />
               <button
                 type="submit"
-                className="px-5 py-2 sm:px-6 sm:py-2.5 bg-[#F7C873] hover:bg-[#FBE0A8] text-[#05060F] font-heading font-black rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center gap-1.5 transition-all border border-[#F7C873] shadow-glow-yellow hover:scale-105 active:scale-95 cursor-pointer"
+                className="px-5 py-2 sm:px-6 sm:py-2.5 bg-[#F7C873] hover:bg-[#FBE0A8] text-[#05060F] font-heading font-semibold rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition-[color,background-color,border-color,opacity,transform] border border-[#F7C873] shadow-glow-yellow active:scale-[0.97] cursor-pointer"
               >
                 <Send size={15} />
                 <span>Gửi</span>
@@ -358,38 +358,38 @@ export const VeDichRound: React.FC = () => {
           )}
 
           {submitted && subPhase === 'QUESTION' && (
-            <div className="text-xs text-[#43E6B5] mt-2.5 font-bold flex items-center gap-1.5 bg-[#43E6B5]/10 border border-[#43E6B5]/30 px-3 py-1.5 rounded-xl shadow-glow-success">
+            <div className="text-xs text-[#43E6B5] mt-2.5 font-medium flex items-center gap-1.5 bg-[#43E6B5]/10 border border-[#43E6B5]/30 px-3 py-1.5 rounded-xl shadow-glow-success">
               <CheckCircle2 size={15} />
               <span>
-                Đã ghi nhận: <strong className="text-white font-heading font-bold">"{inputAnswer.toUpperCase()}"</strong>. Có thể đổi đến khi hết giờ.
+                Đã ghi nhận: <strong className="text-white font-heading font-medium">"{inputAnswer.toUpperCase()}"</strong>. Có thể đổi đến khi hết giờ.
               </span>
             </div>
           )}
 
           {/* Reveal */}
           {subPhase === 'REVEAL' && lastReveal && (
-            <div className="mt-3.5 pt-2.5 border-t border-[#262E66] flex flex-col gap-2">
+            <div className="mt-3.5 pt-2.5 border-t border-[#EEF0FF]/10 flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-[#A6ACDB] font-heading font-bold uppercase tracking-wider">Đáp án:</span>
-                <span className="text-sm sm:text-base font-heading font-black text-[#05060F] bg-[#43E6B5] px-3.5 py-1 rounded-xl shadow-glow-success tracking-wider">
+                <span className="text-xs text-[#A6ACDB] font-heading font-medium">Đáp án:</span>
+                <span className="text-sm sm:text-base font-heading font-semibold text-[#05060F] bg-[#43E6B5] px-3.5 py-1 rounded-xl shadow-glow-success">
                   {lastReveal.correctAnswer}
                 </span>
               </div>
 
               {lastReveal.results && lastReveal.results.length > 0 && (
-                <div className="flex flex-col gap-2 pt-2 border-t border-[#262E66]/60">
+                <div className="flex flex-col gap-2 pt-2 border-t border-[#EEF0FF]/10/60">
                   {lastReveal.results.map((res) => {
                     const p = room.players.find((pl) => pl.id === res.playerId);
                     return (
-                      <div key={res.playerId} className="flex items-center justify-between text-xs sm:text-sm bg-[#0A0D22] px-3.5 py-2 rounded-xl border border-[#262E66]">
-                        <span className="font-heading font-bold text-[#EEF0FF]">
+                      <div key={res.playerId} className="flex items-center justify-between text-xs sm:text-sm bg-[#0A0D22] px-3.5 py-2 rounded-xl border border-[#EEF0FF]/10">
+                        <span className="font-heading font-medium text-[#EEF0FF]">
                           {p?.name || 'Thí sinh'} trả lời:
                         </span>
                         <div className="flex items-center gap-2">
                           <span className="text-[#A6ACDB] font-mono text-xs sm:text-sm">
                             "{res.answer || 'Không trả lời'}"
                           </span>
-                          <span className={`px-2 py-0.5 rounded-lg font-bold font-digital text-xs sm:text-sm ${
+                          <span className={`px-2 py-0.5 rounded-lg font-medium font-digital text-xs sm:text-sm ${
                             res.isCorrect
                               ? 'bg-[#43E6B5]/20 text-[#43E6B5] border border-[#43E6B5]/40'
                               : 'bg-[#FF5D8F]/20 text-[#FF5D8F] border border-[#FF5D8F]/40'
