@@ -83,20 +83,20 @@ export default {
         }
       },
       boxShadow: {
-        // Viền mảnh + quầng sáng nhỏ: đỡ "neon rẻ tiền" hơn kiểu bóng đổ to
-        'glow-yellow': '0 0 0 1px rgba(247, 200, 115, 0.28), 0 0 22px -6px rgba(247, 200, 115, 0.45)',
-        'glow-yellow-lg': '0 0 0 1px rgba(247, 200, 115, 0.4), 0 0 38px -6px rgba(247, 200, 115, 0.6)',
-        'glow-cyan': '0 0 0 1px rgba(124, 180, 255, 0.28), 0 0 22px -6px rgba(124, 180, 255, 0.45)',
-        'glow-cyan-lg': '0 0 0 1px rgba(124, 180, 255, 0.4), 0 0 38px -6px rgba(124, 180, 255, 0.6)',
-        'glow-purple': '0 0 0 1px rgba(155, 123, 255, 0.3), 0 0 24px -6px rgba(155, 123, 255, 0.5)',
-        'glow-danger': '0 0 0 1px rgba(255, 93, 143, 0.3), 0 0 22px -6px rgba(255, 93, 143, 0.5)',
-        'glow-danger-lg': '0 0 0 1px rgba(255, 93, 143, 0.4), 0 0 38px -6px rgba(255, 93, 143, 0.6)',
-        'glow-success': '0 0 0 1px rgba(67, 230, 181, 0.3), 0 0 22px -6px rgba(67, 230, 181, 0.5)',
-        'dark-card': '0 10px 30px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(180, 190, 255, 0.07)',
-        'dark-elevated': '0 18px 40px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(180, 190, 255, 0.1)',
-        'neo-sm': '0 0 10px rgba(124, 180, 255, 0.15)',
-        'neo': '0 4px 15px rgba(0, 0, 0, 0.4)',
-        'neo-lg': '0 8px 25px rgba(0, 0, 0, 0.6)',
+        // Không quầng sáng màu: "glow-*" chỉ còn là một viền mảnh cùng màu, độ sâu đến từ bậc nền
+        'glow-yellow': '0 0 0 1px rgba(247, 200, 115, 0.35)',
+        'glow-yellow-lg': '0 0 0 1px rgba(247, 200, 115, 0.5)',
+        'glow-cyan': '0 0 0 1px rgba(124, 180, 255, 0.35)',
+        'glow-cyan-lg': '0 0 0 1px rgba(124, 180, 255, 0.5)',
+        'glow-purple': '0 0 0 1px rgba(155, 123, 255, 0.35)',
+        'glow-danger': '0 0 0 1px rgba(255, 93, 143, 0.35)',
+        'glow-danger-lg': '0 0 0 1px rgba(255, 93, 143, 0.5)',
+        'glow-success': '0 0 0 1px rgba(67, 230, 181, 0.35)',
+        'dark-card': '0 8px 24px -12px rgba(0, 0, 0, 0.6)',
+        'dark-elevated': '0 12px 32px -16px rgba(0, 0, 0, 0.7)',
+        'neo-sm': 'none',
+        'neo': '0 4px 12px rgba(0, 0, 0, 0.35)',
+        'neo-lg': '0 8px 24px rgba(0, 0, 0, 0.5)',
       },
       borderWidth: {
         '1': '1px',
@@ -104,13 +104,14 @@ export default {
         '3': '3px',
       },
       // Góc bo nhỏ và gọn hơn: bớt vẻ "viên thuốc / app mẫu", hợp tinh thần khoang điều khiển
+      // Bo góc theo tầng: nút 8, thẻ 12, khối lớn 16, bảng 20
       borderRadius: {
-        'sm': '2px',
-        'md': '4px',
-        'lg': '6px',
-        'xl': '8px',
-        '2xl': '10px',
-        '3xl': '14px',
+        'sm': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        '3xl': '20px',
       }
     },
   },

@@ -11,7 +11,7 @@ export const VolumeSlider: React.FC<{
   className?: string;
 }> = ({ value, onChange, onCommit, label, dimmed = false, className = '' }) => (
   <label
-    className={`items-center gap-1.5 ${dimmed ? 'opacity-50' : ''} ${className}`}
+    className={`items-center gap-2 ${dimmed ? 'opacity-50' : ''} ${className}`}
     title={`${label}: ${value}%`}
   >
     <input
@@ -27,9 +27,9 @@ export const VolumeSlider: React.FC<{
       }}
       aria-label={label}
       aria-valuetext={`${value}%`}
-      className="w-24 h-1.5 cursor-pointer accent-[#F7C873]"
+      className="w-20 h-1 cursor-pointer accent-[#F7C873]"
     />
-    <span className="w-9 text-right text-xs font-digital font-bold tabular-nums text-[#A6ACDB]">
+    <span className="w-9 text-right text-xs font-digital tabular-nums text-[#7C84BC]">
       {value}%
     </span>
   </label>

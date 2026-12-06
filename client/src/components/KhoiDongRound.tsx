@@ -3,7 +3,7 @@ import { useGameStore } from '../store/gameStore';
 import { CountdownTimer } from './CountdownTimer';
 import { QuestionSpeakerButton } from './QuestionSpeakerButton';
 import { voiceReader } from '../utils/voiceReader';
-import { Bell, Sparkles, Lock, Eye } from 'lucide-react';
+import { Bell, Lock, Eye, Check, X } from 'lucide-react';
 import { GAME_CONFIG } from '@olympia/shared';
 import { LockedBuzzer } from './LockedBuzzer';
 import { useBuzzLocked } from '../utils/useBuzzLock';
@@ -148,30 +148,30 @@ export const KhoiDongRound: React.FC = () => {
 
     return (
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center h-full max-h-full py-1.5 px-2 overflow-hidden text-center">
-        <div className="w-full bg-[#0A0D22] border border-[#262E66] rounded-3xl hud p-4 sm:p-6 shadow-2xl flex flex-col items-center">
-          <span className="text-xs font-heading font-extrabold uppercase tracking-wider bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-full border border-[#F7C873]/40 shadow-glow-yellow mb-1.5">
+        <div className="w-full bg-[#0A0D22] border border-[#EEF0FF]/10 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col items-center">
+          <span className="text-xs font-heading font-semibold bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-full border border-[#F7C873]/40 shadow-glow-yellow mb-1.5">
             Vòng 1: Khởi Động Riêng
           </span>
           <PlayerAvatar player={activePlayer} size={64} className="ring-2 ring-[#F7C873] shadow-glow-yellow mb-1.5" />
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#EEF0FF] mb-1">
-            LƯỢT THI CỦA: {activePlayer?.name}
+          <h2 className="text-2xl sm:text-3xl font-display font-medium text-[#EEF0FF] mb-1">
+            Lượt thi của {activePlayer?.name}
           </h2>
           <div className="flex items-center gap-2 mb-2.5">
-            <span className="text-xs font-heading font-bold text-[#F7C873] bg-[#11163A] px-3 py-0.5 rounded-full border border-[#262E66]">
+            <span className="text-xs font-heading font-medium text-[#F7C873] bg-[#11163A] px-3 py-0.5 rounded-full border border-[#EEF0FF]/10">
               Ghế số {activePlayer?.seat}
             </span>
-            <span className="text-xs font-bold text-[#A6ACDB] bg-[#05060F] px-3 py-0.5 rounded-full border border-[#262E66]">
+            <span className="text-xs font-medium text-[#A6ACDB] bg-[#05060F] px-3 py-0.5 rounded-full border border-[#EEF0FF]/10">
               6 câu hỏi • 15s/câu
             </span>
           </div>
 
           {subPhase === 'PACKAGE_CONFIRMED' ? (
-            <div className="my-4 p-5 rounded-2xl bg-[#11163A] border-2 border-[#F7C873] shadow-glow-yellow-lg flex flex-col items-center gap-2 animate-bounce">
-              <Sparkles className="text-[#F7C873]" size={32} />
-              <span className="text-lg sm:text-xl font-heading font-black text-[#F7C873]">
+            <div className="my-4 p-5 rounded-2xl bg-[#11163A] border-2 border-[#F7C873] shadow-glow-yellow-lg flex flex-col items-center gap-2">
+              <Lock className="text-[#F7C873]" size={32} />
+              <span className="text-lg sm:text-xl font-heading font-semibold text-[#F7C873]">
                 {activePlayer?.name} đã chọn {confirmedPkg?.name || 'Ô câu hỏi'}!
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#A6ACDB]">
+              <span className="text-xs sm:text-sm font-medium text-[#A6ACDB]">
                 Gói gồm 6 câu hỏi trắc nghiệm (15s/câu). Bắt đầu sau 2 giây...
               </span>
             </div>
@@ -179,11 +179,11 @@ export const KhoiDongRound: React.FC = () => {
             <>
               <p className="text-xs sm:text-sm text-[#EEF0FF] mb-2.5 max-w-lg font-medium">
                 {isMyTurn ? (
-                  <span className="text-[#F7C873] font-heading font-bold bg-[#F7C873]/10 px-3 py-1 rounded-lg border border-[#F7C873]/40 inline-block shadow-glow-yellow text-xs sm:text-sm">
-                    Đến lượt bạn! Bấm chọn 1 ô hoặc nhấn phím 1 - 5 (10 giây):
+                  <span className="text-[#F7C873] font-heading font-medium bg-[#F7C873]/10 px-3 py-1 rounded-lg border border-[#F7C873]/40 inline-block shadow-glow-yellow text-xs sm:text-sm">
+                    Đến lượt bạn: bấm chọn 1 ô hoặc nhấn phím 1 - 5 (10 giây):
                   </span>
                 ) : (
-                  <span className="text-[#A6ACDB] font-bold text-xs sm:text-sm">Đang chờ thí sinh chọn ô câu hỏi...</span>
+                  <span className="text-[#A6ACDB] font-medium text-xs sm:text-sm">Đang chờ thí sinh chọn ô câu hỏi...</span>
                 )}
               </p>
 
@@ -202,24 +202,24 @@ export const KhoiDongRound: React.FC = () => {
                       key={pkg.index}
                       disabled={!canClick}
                       onClick={() => chooseKdPackage(pkg.index)}
-                      className={`group relative p-2.5 sm:p-3.5 rounded-2xl flex flex-col items-center justify-between min-h-[130px] sm:min-h-[148px] border transition-all ${
+                      className={`group relative p-2.5 sm:p-3.5 rounded-2xl flex flex-col items-center justify-between min-h-[130px] sm:min-h-[148px] border transition-[color,background-color,border-color,opacity,transform] ${
                         isChosen
-                          ? 'bg-[#05060F]/60 opacity-40 cursor-not-allowed select-none shadow-none text-[#6D75AD] border-[#262E66]/40'
+                          ? 'bg-[#05060F]/60 opacity-40 cursor-not-allowed select-none shadow-none text-[#7C84BC] border-[#EEF0FF]/10/40'
                           : canClick
-                          ? `bg-[#11163A] ${theme.border} ${theme.glow} hover:scale-105 active:scale-95 cursor-pointer`
+                          ? `bg-[#11163A] ${theme.border} ${theme.glow} active:scale-[0.97] cursor-pointer`
                           : `bg-[#11163A] opacity-60 ${theme.border} cursor-not-allowed`
                       }`}
                     >
                       {/* Top: Box Number Chip */}
                       <div className="w-full flex items-center justify-center">
-                        <span className={`text-[11px] font-heading font-bold uppercase tracking-wider px-3 py-0.5 rounded-full border flex items-center gap-1 ${
+                        <span className={`text-[11px] font-heading font-medium px-3 py-0.5 rounded-full border flex items-center gap-1 ${
                           isChosen
-                            ? 'bg-[#05060F] text-[#6D75AD] border-[#262E66]'
-                            : 'bg-[#0A0D22] text-[#EEF0FF] border-[#262E66]'
+                            ? 'bg-[#05060F] text-[#7C84BC] border-[#EEF0FF]/10'
+                            : 'bg-[#0A0D22] text-[#EEF0FF] border-[#EEF0FF]/10'
                         }`}>
                           {isChosen ? (
                             <>
-                              <Lock size={11} className="stroke-[2.5]" />
+                              <Lock size={11} className="" />
                               <span>Đã khóa</span>
                             </>
                           ) : (
@@ -231,11 +231,11 @@ export const KhoiDongRound: React.FC = () => {
                       {/* Center: Iconic Mystery Box Question Mark */}
                       <div className="my-1.5 flex flex-col items-center justify-center">
                         <span
-                          className={`text-4xl sm:text-5xl font-heading font-black tracking-tight transition-transform duration-200 select-none ${
+                          className={`text-4xl sm:text-5xl font-heading font-semibold tracking-tight transition-transform duration-200 select-none ${
                             isChosen
-                              ? 'text-[#6D75AD] line-through'
+                              ? 'text-[#7C84BC] line-through'
                               : canClick
-                              ? `${theme.text} group-hover:scale-125 drop-shadow-[0_0_12px_currentColor]`
+                              ? `${theme.text}`
                               : theme.text
                           }`}
                         >
@@ -246,15 +246,15 @@ export const KhoiDongRound: React.FC = () => {
                       {/* Bottom: Action / Status Badge */}
                       <div className="w-full">
                         {isChosen ? (
-                          <span className="text-[10px] px-2 py-0.5 rounded-lg bg-[#05060F] text-[#A6ACDB] border border-[#262E66] font-bold truncate block w-full text-center">
+                          <span className="text-[10px] px-2 py-0.5 rounded-lg bg-[#05060F] text-[#A6ACDB] border border-[#EEF0FF]/10 font-medium truncate block w-full text-center">
                             {pkg.chosenByName ? pkg.chosenByName : 'Đã chọn'}
                           </span>
                         ) : canClick ? (
-                          <span className="text-[11px] px-3 py-0.5 rounded-lg bg-[#F7C873] text-[#05060F] font-heading font-extrabold uppercase tracking-wider block text-center shadow-glow-yellow group-hover:bg-[#FBE0A8] transition-colors">
+                          <span className="text-[11px] px-3 py-0.5 rounded-lg bg-[#F7C873] text-[#05060F] font-heading font-semibold block text-center shadow-glow-yellow group-hover:bg-[#FBE0A8] transition-colors">
                             Chọn
                           </span>
                         ) : (
-                          <span className="text-[10px] text-[#6D75AD] font-bold italic block text-center">
+                          <span className="text-[10px] text-[#7C84BC] font-medium italic block text-center">
                             Chờ chọn
                           </span>
                         )}
@@ -274,13 +274,13 @@ export const KhoiDongRound: React.FC = () => {
     <div className="w-full max-w-4xl lg:max-w-5xl xl:max-w-6xl mx-auto flex flex-col items-center justify-center h-full max-h-full py-1.5 px-3 overflow-hidden">
       {/* Round Header */}
       <div className="w-full flex items-center justify-between mb-2.5 px-1 gap-2 flex-wrap">
-        <span className="text-xs sm:text-sm lg:text-base font-heading font-extrabold uppercase tracking-wider bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1.5 rounded-xl border border-[#F7C873]/40 shadow-glow-yellow">
+        <span className="text-xs sm:text-sm lg:text-base font-heading font-semibold bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1.5 rounded-xl border border-[#F7C873]/40 shadow-glow-yellow">
           {currentRound === 'KD_RIENG'
-            ? `KHỞI ĐỘNG RIÊNG - LƯỢT CỦA ${activePlayer?.name?.toUpperCase() || 'THÍ SINH'} - ${(room.state.questionIndex ?? 0) + 1}/${GAME_CONFIG.KHOI_DONG.RIENG_QUESTIONS_PER_PLAYER} CÂU`
-            : `KHỞI ĐỘNG CHUNG - GIÀNH CHUÔNG - CÂU ${(room.state.questionIndex ?? 0) + 1}/${GAME_CONFIG.KHOI_DONG.CHUNG_QUESTIONS}`}
+            ? `Khởi động riêng · lượt của ${activePlayer?.name || 'thí sinh'} · câu ${(room.state.questionIndex ?? 0) + 1}/${GAME_CONFIG.KHOI_DONG.RIENG_QUESTIONS_PER_PLAYER}`
+            : `Khởi động chung · giành chuông · câu ${(room.state.questionIndex ?? 0) + 1}/${GAME_CONFIG.KHOI_DONG.CHUNG_QUESTIONS}`}
         </span>
-        <span className="text-xs sm:text-sm text-[#A6ACDB] font-bold bg-[#11163A] border border-[#262E66] px-3.5 py-1.5 rounded-xl tabular-nums">
-          {currentRound === 'KD_RIENG' ? 'Đúng +10đ | Sai 0đ' : 'Đúng +10đ | Sai -5đ'}
+        <span className="text-xs sm:text-sm text-[#A6ACDB] font-medium bg-[#11163A] border border-[#EEF0FF]/10 px-3.5 py-1.5 rounded-xl tabular-nums">
+          {currentRound === 'KD_RIENG' ? 'Đúng +10 · sai 0' : 'Đúng +10 · sai −5'}
         </span>
       </div>
 
@@ -302,9 +302,9 @@ export const KhoiDongRound: React.FC = () => {
         <div className="w-full flex flex-col items-center my-1.5 sm:my-3">
           {isViewer ? (
             <div className="w-24 h-24 sm:w-36 sm:h-36 rounded-full bg-[#11163A] border-2 border-[#B9C0EA]/50 shadow-glow-cyan flex flex-col items-center justify-center gap-1.5 p-3 text-center">
-              <Eye size={28} className="text-[#B9C0EA] animate-pulse" />
-              <span className="font-heading font-black text-xs sm:text-sm uppercase tracking-wider text-[#B9C0EA]">
-                KHÁN GIẢ
+              <Eye size={28} className="text-[#B9C0EA]" />
+              <span className="font-heading font-semibold text-xs sm:text-sm text-[#B9C0EA]">
+                Khán giả
               </span>
               <span className="text-xs text-[#A6ACDB] leading-tight">
                 Chờ thí sinh bấm chuông
@@ -319,20 +319,20 @@ export const KhoiDongRound: React.FC = () => {
           ) : (
             <button
               onClick={buzz}
-              className="w-24 h-24 sm:w-40 sm:h-40 rounded-full bg-[#F7C873] hover:bg-[#FBE0A8] border-4 border-[#F7C873] shadow-glow-yellow-lg flex flex-col items-center justify-center gap-1 buzzer-active cursor-pointer active:scale-95 transition-transform"
+              className="w-24 h-24 sm:w-40 sm:h-40 rounded-full bg-[#F7C873] hover:bg-[#FBE0A8] border-4 border-[#F7C873] shadow-glow-yellow-lg flex flex-col items-center justify-center gap-1 buzzer-active cursor-pointer active:scale-[0.97] transition-transform"
             >
-              <Bell size={32} className="text-[#05060F] animate-bounce" />
-              <span className="font-heading font-black text-[#05060F] text-sm sm:text-base tracking-wider uppercase">
-                BẤM CHUÔNG
+              <Bell size={32} className="text-[#05060F]" />
+              <span className="font-heading font-semibold text-[#05060F] text-sm sm:text-base">
+                Bấm chuông
               </span>
-              <kbd className="hidden sm:inline-flex items-center justify-center mt-1 px-3.5 py-1 rounded-lg bg-[#05060F] text-[#F7C873] font-heading font-black text-base tracking-[0.25em] shadow-[0_3px_0_rgba(0,0,0,0.45)] ring-2 ring-white/60">
+              <kbd className="hidden sm:inline-flex items-center justify-center mt-1 px-3.5 py-1 rounded-lg bg-[#05060F] text-[#F7C873] font-heading font-semibold text-base shadow-[0_3px_0_rgba(0,0,0,0.45)] ring-2 ring-white/60">
                 SPACE
               </kbd>
             </button>
           )}
 
           {buzzRejectedReason && (
-            <span className="text-xs sm:text-sm text-[#FF5D8F] font-bold mt-2.5 animate-pulse bg-[#FF5D8F]/10 border border-[#FF5D8F]/40 px-3.5 py-1 rounded-xl">
+            <span className="text-xs sm:text-sm text-[#FF5D8F] font-medium mt-2.5 bg-[#FF5D8F]/10 border border-[#FF5D8F]/40 px-3.5 py-1 rounded-xl">
               {buzzRejectedReason}
             </span>
           )}
@@ -341,16 +341,16 @@ export const KhoiDongRound: React.FC = () => {
 
       {/* Buzzer Winner Announcement */}
       {subPhase === 'ANSWERING' && Boolean(room.state.buzzerLockedBy) && (
-        <div className="w-full p-2.5 mb-2.5 bg-[#F7C873]/20 border border-[#F7C873] rounded-xl text-center text-xs sm:text-sm font-heading font-bold text-[#F7C873] shadow-glow-yellow animate-bounce">
+        <div className="w-full p-2.5 mb-2.5 bg-[#F7C873]/20 border border-[#F7C873] rounded-xl text-center text-xs sm:text-sm font-heading font-medium text-[#F7C873] shadow-glow-yellow">
           <PlayerAvatar player={room.players.find((p) => p.id === room.state.buzzerLockedBy)} size={26} className="inline-block align-middle mx-1" /> {room.players.find((p) => p.id === room.state.buzzerLockedBy)?.name || buzzWinner?.winnerName} đã giành được quyền trả lời (3 giây)!
         </div>
       )}
 
       {/* Question Card */}
       {currentQ && (
-        <div className="w-full bg-[#11163A] border border-[#262E66] rounded-3xl hud p-3.5 sm:p-6 shadow-2xl relative">
+        <div className="w-full bg-[#11163A] border border-[#EEF0FF]/10 rounded-3xl p-3.5 sm:p-6 shadow-2xl relative">
           <div className="flex items-center justify-between gap-2 mb-3">
-            <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-wider bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-lg border border-[#F7C873]/40 shadow-glow-yellow">
+            <span className="text-xs sm:text-sm font-heading font-semibold bg-[#F7C873]/15 text-[#F7C873] px-3.5 py-1 rounded-lg border border-[#F7C873]/40 shadow-glow-yellow">
               Câu hỏi
             </span>
             <QuestionSpeakerButton
@@ -359,7 +359,7 @@ export const KhoiDongRound: React.FC = () => {
             />
           </div>
 
-          <div className="text-base sm:text-xl md:text-2xl font-bold text-[#EEF0FF] mb-3 sm:mb-4 leading-relaxed">
+          <div className="text-base sm:text-xl md:text-2xl font-medium text-[#EEF0FF] mb-3 sm:mb-4 leading-relaxed">
             {currentQ.prompt}
           </div>
 
@@ -381,28 +381,28 @@ export const KhoiDongRound: React.FC = () => {
                     key={letter}
                     onClick={() => handleSelectOption(letter)}
                     disabled={!isMyTurn || selectedOption !== null || subPhase === 'REVEAL'}
-                    className={`p-2.5 sm:p-4 rounded-2xl border text-left flex items-start justify-between gap-3 transition-all ${
+                    className={`p-2.5 sm:p-4 rounded-2xl border text-left flex items-start justify-between gap-3 transition-[color,background-color,border-color,opacity,transform] ${
                       isAnswer
-                        ? 'bg-[#43E6B5]/20 border-2 border-[#43E6B5] text-[#43E6B5] font-bold shadow-glow-success scale-[1.01]'
+                        ? 'bg-[#43E6B5]/20 border-2 border-[#43E6B5] text-[#43E6B5] font-medium shadow-glow-success scale-[1.01]'
                         : isWrongSelection
-                        ? 'bg-[#FF5D8F]/20 border-2 border-[#FF5D8F] text-[#FF5D8F] font-bold shadow-glow-danger'
+                        ? 'bg-[#FF5D8F]/20 border-2 border-[#FF5D8F] text-[#FF5D8F] font-medium shadow-glow-danger'
                         : isChosenByActive && subPhase !== 'REVEAL'
-                        ? 'bg-[#F7C873]/20 border-2 border-[#F7C873] text-[#F7C873] font-bold shadow-glow-yellow'
+                        ? 'bg-[#F7C873]/20 border-2 border-[#F7C873] text-[#F7C873] font-medium shadow-glow-yellow'
                         : isMyTurn && subPhase !== 'REVEAL'
-                        ? 'bg-[#0A0D22] hover:bg-[#080B1E] border-[#262E66] hover:border-[#F7C873]/60 hover:shadow-glow-yellow text-[#EEF0FF] cursor-pointer active:scale-95'
-                        : 'bg-[#0A0D22]/60 text-[#6D75AD] border-[#262E66]/40 cursor-default opacity-80'
+                        ? 'bg-[#0A0D22] hover:bg-[#080B1E] border-[#EEF0FF]/10 hover:border-[#F7C873]/60 hover:shadow-glow-yellow text-[#EEF0FF] cursor-pointer active:scale-[0.97]'
+                        : 'bg-[#0A0D22]/60 text-[#7C84BC] border-[#EEF0FF]/10/40 cursor-default opacity-80'
                     }`}
                   >
                     <div className="flex items-start gap-3 min-w-0">
                       <span
-                        className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center font-heading font-black text-xs sm:text-sm shrink-0 ${
+                        className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center font-heading font-semibold text-xs sm:text-sm shrink-0 ${
                           isAnswer
                             ? 'bg-[#43E6B5] text-[#05060F]'
                             : isWrongSelection
                             ? 'bg-[#FF5D8F] text-[#05060F]'
                             : isChosenByActive
                             ? 'bg-[#F7C873] text-[#05060F]'
-                            : optionBadgeColors[letter] || 'bg-[#11163A] text-[#EEF0FF] border border-[#262E66]'
+                            : optionBadgeColors[letter] || 'bg-[#11163A] text-[#EEF0FF] border border-[#EEF0FF]/10'
                         }`}
                       >
                         {letter}
@@ -414,18 +414,18 @@ export const KhoiDongRound: React.FC = () => {
                     {subPhase === 'REVEAL' && (
                       <div className="shrink-0 pt-0.5">
                         {isWrongSelection && (
-                          <span className="text-[10px] sm:text-xs font-heading font-extrabold px-2 py-0.5 rounded-md bg-[#FF5D8F] text-white shadow-glow-danger flex items-center gap-1">
-                            ✕ {activePlayer?.name || 'Thí sinh'} chọn
+                          <span className="text-[10px] sm:text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-[#FF5D8F] text-white shadow-glow-danger flex items-center gap-1">
+                            <X size={12} aria-hidden="true" /> {activePlayer?.name || 'Thí sinh'} chọn
                           </span>
                         )}
                         {isCorrectSelection && (
-                          <span className="text-[10px] sm:text-xs font-heading font-extrabold px-2 py-0.5 rounded-md bg-[#43E6B5] text-[#05060F] shadow-glow-success flex items-center gap-1">
-                            ✓ {activePlayer?.name || 'Thí sinh'} chọn đúng
+                          <span className="text-[10px] sm:text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-[#43E6B5] text-[#05060F] shadow-glow-success flex items-center gap-1">
+                            <Check size={12} aria-hidden="true" /> {activePlayer?.name || 'Thí sinh'} chọn đúng
                           </span>
                         )}
                         {isAnswer && !isCorrectSelection && (
-                          <span className="text-[10px] sm:text-xs font-heading font-extrabold px-2 py-0.5 rounded-md bg-[#43E6B5] text-[#05060F] shadow-glow-success flex items-center gap-1">
-                            ✓ Đáp án chính xác
+                          <span className="text-[10px] sm:text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-[#43E6B5] text-[#05060F] shadow-glow-success flex items-center gap-1">
+                            <Check size={12} aria-hidden="true" /> Đáp án đúng
                           </span>
                         )}
                       </div>
@@ -438,15 +438,15 @@ export const KhoiDongRound: React.FC = () => {
 
           {/* Reveal Result Info */}
           {subPhase === 'REVEAL' && lastReveal && (
-            <div className="mt-4 pt-3 border-t border-[#262E66] flex flex-col items-center gap-2.5">
+            <div className="mt-4 pt-3 border-t border-[#EEF0FF]/10 flex flex-col items-center gap-2.5">
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 {activePlayer && (
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-bold bg-[#0A0D22] px-3.5 py-1.5 rounded-xl border border-[#262E66] shadow-md">
-                    <span className="text-[#A6ACDB] font-heading uppercase tracking-wider text-xs">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-medium bg-[#0A0D22] px-3.5 py-1.5 rounded-xl border border-[#EEF0FF]/10 shadow-md">
+                    <span className="text-[#A6ACDB] font-heading text-xs">
                       {activePlayer.name} đã chọn:
                     </span>
                     <span
-                      className={`px-2.5 py-0.5 rounded-lg font-heading font-black text-xs sm:text-sm border ${
+                      className={`px-2.5 py-0.5 rounded-lg font-heading font-semibold text-xs sm:text-sm border ${
                         activeResult?.isCorrect
                           ? 'bg-[#43E6B5]/20 text-[#43E6B5] border-[#43E6B5]/50 shadow-glow-success'
                           : 'bg-[#FF5D8F]/20 text-[#FF5D8F] border-[#FF5D8F]/50 shadow-glow-danger'
@@ -457,9 +457,9 @@ export const KhoiDongRound: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-bold bg-[#0A0D22] px-3.5 py-1.5 rounded-xl border border-[#262E66] shadow-md">
-                  <span className="text-[#A6ACDB] font-heading uppercase tracking-wider text-xs">Đáp án:</span>
-                  <span className="bg-[#43E6B5] text-[#05060F] px-3 py-0.5 rounded-lg font-heading font-black text-xs sm:text-sm shadow-glow-success">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-medium bg-[#0A0D22] px-3.5 py-1.5 rounded-xl border border-[#EEF0FF]/10 shadow-md">
+                  <span className="text-[#A6ACDB] font-heading text-xs">Đáp án:</span>
+                  <span className="bg-[#43E6B5] text-[#05060F] px-3 py-0.5 rounded-lg font-heading font-semibold text-xs sm:text-sm shadow-glow-success">
                     {lastReveal.correctAnswer}
                   </span>
                 </div>

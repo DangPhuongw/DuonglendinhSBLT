@@ -6,11 +6,11 @@ import { CheckCircle2, UserX, Eye } from 'lucide-react';
 import { PlayerAvatar } from './PlayerAvatar';
 
 const ROUND_NAMES: Record<string, string> = {
-  KD_RIENG: 'VÒNG 1: KHỞI ĐỘNG',
-  VCNV: 'VÒNG 2: VƯỢT CHƯỚNG NGẠI VẬT',
-  TANG_TOC: 'VÒNG 3: TĂNG TỐC',
-  VE_DICH: 'VÒNG 4: VỀ ĐÍCH',
-  TIEBREAK: 'CÂU HỎI PHỤ',
+  KD_RIENG: 'Vòng 1 · Khởi động',
+  VCNV: 'Vòng 2 · Vượt chướng ngại vật',
+  TANG_TOC: 'Vòng 3 · Tăng tốc',
+  VE_DICH: 'Vòng 4 · Về đích',
+  TIEBREAK: 'Câu hỏi phụ',
 };
 
 /**
@@ -38,11 +38,11 @@ export const ReadyScreen: React.FC = () => {
     <div className="w-full h-full max-w-4xl lg:max-w-5xl mx-auto flex flex-col gap-2 py-1.5 px-2 sm:px-3 overflow-hidden">
       {/* Tiêu đề gọn */}
       <div className="shrink-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-        <span className="text-[11px] sm:text-xs lg:text-sm font-heading font-extrabold uppercase tracking-wider bg-[#F7C873]/15 text-[#F7C873] px-3 py-1 rounded-full border border-[#F7C873]/40">
+        <span className="text-[11px] sm:text-xs lg:text-sm font-heading font-semibold bg-[#F7C873]/15 text-[#F7C873] px-3 py-1 rounded-full border border-[#F7C873]/40">
           Chuẩn bị bước vào
         </span>
-        <h2 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-[#EEF0FF]">
-          {ROUND_NAMES[targetRound] || 'VÒNG TIẾP THEO'}
+        <h2 className="text-xl sm:text-2xl lg:text-3xl font-heading font-semibold text-[#EEF0FF]">
+          {ROUND_NAMES[targetRound] || 'Vòng tiếp theo'}
         </h2>
       </div>
 
@@ -54,11 +54,11 @@ export const ReadyScreen: React.FC = () => {
         <div className="flex flex-col items-center sm:items-start gap-1 sm:w-64 shrink-0">
           {isCountdown ? (
             <div className="w-full">
-              <span className="block text-xs uppercase font-heading font-bold text-[#A6ACDB] mb-1 text-center sm:text-left">Vòng thi bắt đầu sau</span>
+              <span className="block text-xs font-heading font-medium text-[#A6ACDB] mb-1 text-center sm:text-left">Vòng thi bắt đầu sau</span>
               <CountdownTimer deadline={room.state.deadline} totalDurationSeconds={3} label="" />
             </div>
           ) : isViewer ? (
-            <div className="w-full p-2.5 bg-[#7CB4FF]/10 border border-[#7CB4FF]/40 rounded-xl flex items-center gap-2 text-xs sm:text-sm text-[#7CB4FF] font-bold">
+            <div className="w-full p-2.5 bg-[#7CB4FF]/10 border border-[#7CB4FF]/40 rounded-xl flex items-center gap-2 text-xs sm:text-sm text-[#7CB4FF] font-medium">
               <Eye size={18} className="shrink-0" />
               <span>Bạn là khán giả. Vòng thi bắt đầu khi thí sinh sẵn sàng.</span>
             </div>
@@ -66,10 +66,10 @@ export const ReadyScreen: React.FC = () => {
             <button
               onClick={() => setReady(true)}
               disabled={myPlayer.ready}
-              className={`w-full py-3 px-6 rounded-2xl font-heading font-black uppercase tracking-wider text-sm sm:text-base flex items-center justify-center gap-2 border transition-all ${
+              className={`w-full py-3 px-6 rounded-2xl font-heading font-semibold text-sm sm:text-base flex items-center justify-center gap-2 border transition-[color,background-color,border-color,opacity,transform] ${
                 myPlayer.ready
                   ? 'bg-[#43E6B5] text-[#05060F] border-[#43E6B5] shadow-glow-success cursor-default'
-                  : 'bg-[#F7C873] hover:bg-[#FBE0A8] text-[#05060F] border-[#F7C873] shadow-glow-yellow-lg hover:scale-[1.02] active:scale-95 cursor-pointer'
+                  : 'bg-[#F7C873] hover:bg-[#FBE0A8] text-[#05060F] border-[#F7C873] shadow-glow-yellow-lg active:scale-[0.97] cursor-pointer'
               }`}
             >
               <CheckCircle2 size={20} />
@@ -79,17 +79,17 @@ export const ReadyScreen: React.FC = () => {
           {isHost && !isCountdown && (
             <button
               onClick={forceStartRound}
-              className="text-xs font-heading font-bold text-[#A6ACDB] hover:text-[#F7C873] underline cursor-pointer"
+              className="text-xs font-heading font-medium text-[#A6ACDB] hover:text-[#F7C873] underline cursor-pointer"
               title="Bắt đầu vòng thi ngay lập tức không cần chờ"
             >
-              ⚡ Bắt đầu vòng thi ngay (Chủ phòng)
+              Bắt đầu vòng ngay (chủ phòng)
             </button>
           )}
         </div>
 
         {/* Trạng thái sẵn sàng của thí sinh */}
         <div className="flex-1 min-w-0">
-          <div className="text-[11px] sm:text-xs uppercase tracking-wider font-heading font-bold text-[#A6ACDB] mb-1">
+          <div className="text-[11px] sm:text-xs font-heading font-medium text-[#A6ACDB] mb-1">
             Đã sẵn sàng {readyCount}/{contestants.length}
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -98,10 +98,10 @@ export const ReadyScreen: React.FC = () => {
               return (
                 <span
                   key={p.id}
-                  className={`inline-flex items-center gap-1.5 max-w-[11rem] pl-2 pr-1.5 py-1 rounded-full border text-xs font-bold ${
+                  className={`inline-flex items-center gap-1.5 max-w-[11rem] pl-2 pr-1.5 py-1 rounded-full border text-xs font-medium ${
                     p.ready
                       ? 'bg-[#43E6B5]/15 text-[#43E6B5] border-[#43E6B5]/50'
-                      : 'bg-[#0A0D22] text-[#A6ACDB] border-[#262E66]'
+                      : 'bg-[#0A0D22] text-[#A6ACDB] border-[#EEF0FF]/10'
                   }`}
                   title={`${p.name}: ${p.ready ? 'đã sẵn sàng' : 'chưa sẵn sàng'}`}
                 >

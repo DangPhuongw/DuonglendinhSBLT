@@ -59,14 +59,14 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
   const timerColor = isCritical
     ? 'text-[#FF5D8F] border-[#FF5D8F] bg-[#FF5D8F]/10 shadow-glow-danger'
     : isWarning
-    ? 'text-[#D6903F] border-[#D6903F] bg-[#D6903F]/10 shadow-[0_0_15px_rgba(214,144,63,0.16)]'
+    ? 'text-[#D6903F] border-[#D6903F] bg-[#D6903F]/10'
     : 'text-[#F7C873] border-[#F7C873]/60 bg-[#F7C873]/10 shadow-glow-yellow';
 
   const barColor = isCritical
-    ? 'bg-[#FF5D8F] shadow-[0_0_12px_#FF5D8F]'
+    ? 'bg-[#FF5D8F]'
     : isWarning
-    ? 'bg-[#D6903F] shadow-[0_0_12px_#D6903F]'
-    : 'bg-[#F7C873] shadow-[0_0_12px_#F7C873]';
+    ? 'bg-[#D6903F]'
+    : 'bg-[#F7C873]';
 
   return (
     <div
@@ -74,12 +74,12 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
       aria-hidden={inactive || undefined}
     >
       <div className={`flex ${showSeconds ? 'justify-between' : 'justify-center'} items-center w-full px-1`}>
-        <span className="text-xs uppercase tracking-wider font-heading font-bold text-[#A6ACDB]">
+        <span className="text-xs font-heading font-medium text-[#A6ACDB]">
           {label}
         </span>
         {showSeconds && (
           <span
-            className={`inline-block min-w-[5.2ch] text-right font-digital text-2xl sm:text-3xl font-bold tracking-wider tabular-nums px-3 py-0.5 rounded-lg border transition-colors ${timerColor} ${
+            className={`inline-block min-w-[5.2ch] text-right font-digital text-2xl sm:text-3xl font-medium tracking-wider tabular-nums px-3 py-0.5 rounded-lg border transition-colors ${timerColor} ${
               isPulsing ? 'animate-pulse' : ''
             }`}
           >
@@ -87,9 +87,9 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
           </span>
         )}
       </div>
-      <div className="w-full bg-[#0A0D22] rounded-full h-3 sm:h-3.5 p-0.5 overflow-hidden border border-[#262E66]">
+      <div className="w-full bg-[#0A0D22] rounded-full h-3 sm:h-3.5 p-0.5 overflow-hidden border border-[#EEF0FF]/10">
         <div
-          className={`h-full rounded-full transition-all duration-100 ease-linear ${barColor}`}
+          className={`h-full rounded-full transition-[color,background-color,border-color,opacity,transform] duration-100 ease-linear ${barColor}`}
           style={{ width: `${percent}%` }}
         />
       </div>

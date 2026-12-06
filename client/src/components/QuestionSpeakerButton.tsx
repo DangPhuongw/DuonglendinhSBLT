@@ -47,10 +47,10 @@ export const QuestionSpeakerButton: React.FC<QuestionSpeakerButtonProps> = ({
       type="button"
       onClick={handleClick}
       title={isSpeaking ? 'Dừng đọc (Tiếng Việt)' : 'Đọc câu hỏi (Tiếng Việt)'}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold font-heading transition-all border active:scale-95 cursor-pointer ${
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium font-heading transition-[color,background-color,border-color,opacity,transform] border active:scale-[0.97] cursor-pointer ${
         isSpeaking
           ? 'bg-[#F7C873] text-[#05060F] border-[#F7C873] shadow-glow-yellow'
-          : 'bg-[#11163A] hover:bg-[#161B45] text-[#A6ACDB] hover:text-[#B9C0EA] hover:border-[#F7C873]/60 border-[#262E66]'
+          : 'bg-[#11163A] hover:bg-[#161B45] text-[#A6ACDB] hover:text-[#B9C0EA] hover:border-[#F7C873]/60 border-[#EEF0FF]/10'
       } ${className}`}
     >
       {isSpeaking ? (

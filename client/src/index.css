@@ -22,7 +22,11 @@
 
   h1, h2, h3, h4, .font-heading {
     font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
-    letter-spacing: 0.01em;
+  }
+
+  /* Một độ dày nét cho mọi icon lucide */
+  svg.lucide {
+    stroke-width: 1.5;
   }
 
   .font-digital {
@@ -58,44 +62,35 @@
 .btn-primary {
   background-color: #F7C873;
   color: #05060F;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
+  font-weight: 500;
   border: 1px solid #F7C873;
   border-radius: 10px;
-  box-shadow: 0 0 15px rgba(247, 200, 115, 0.35);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-primary:hover {
   background-color: #FBE0A8;
-  box-shadow: 0 0 25px rgba(247, 200, 115, 0.55);
-  transform: translateY(-1px);
 }
 
 .btn-primary:active {
-  transform: translateY(1px);
-  box-shadow: 0 0 8px rgba(247, 200, 115, 0.3);
+  transform: scale(0.98);
 }
 
 .btn-secondary {
   background-color: #11163A;
   color: #EEF0FF;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   border: 1px solid #262E66;
   border-radius: 10px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-secondary:hover {
   background-color: #1B2255;
-  border-color: #7CB4FF;
-  box-shadow: 0 0 15px rgba(124, 180, 255, 0.25);
-  transform: translateY(-1px);
 }
 
 .btn-secondary:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .input-dark {
@@ -108,8 +103,7 @@
 
 .input-dark:focus {
   outline: none;
-  border-color: #7CB4FF;
-  box-shadow: 0 0 15px rgba(124, 180, 255, 0.3);
+  border-color: rgba(247, 200, 115, 0.7);
   background-color: #0D1130;
 }
 
@@ -135,8 +129,7 @@
 
 .card-neo-yellow {
   background-color: #11163A;
-  border: 2px solid #F7C873;
-  box-shadow: 0 0 20px rgba(247, 200, 115, 0.25);
+  border: 1px solid rgba(247, 200, 115, 0.6);
   border-radius: 14px;
 }
 
@@ -190,7 +183,7 @@
   animation: pulse-danger 1.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
 }
 
-/* Thanh cuộn mảnh, trong suốt, ánh chàm */
+/* Thanh cuộn mảnh, trung tính */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -201,101 +194,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(124, 150, 255, 0.28);
+  background: rgba(241, 243, 255, 0.14);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(155, 123, 255, 0.7);
-}
-
-/* Galaxy & Nebula Background Animations */
-@keyframes float-nebula-1 {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translate(40px, -25px) scale(1.1);
-    opacity: 0.55;
-  }
-}
-
-@keyframes float-nebula-2 {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(-35px, 30px) scale(1.15);
-    opacity: 0.5;
-  }
-}
-
-@keyframes float-nebula-3 {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0.22;
-  }
-  50% {
-    transform: translate(-46%, -54%) scale(1.1);
-    opacity: 0.35;
-  }
-}
-
-.animate-float-nebula-1 {
-  animation: float-nebula-1 16s ease-in-out infinite;
-}
-
-.animate-float-nebula-2 {
-  animation: float-nebula-2 20s ease-in-out infinite;
-}
-
-.animate-float-nebula-3 {
-  animation: float-nebula-3 24s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.25);
-  }
-}
-
-@keyframes shooting-star {
-  0% {
-    transform: translateX(0) translateY(0) rotate(-45deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.9;
-  }
-  30% {
-    transform: translateX(-240px) translateY(240px) rotate(-45deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(-240px) translateY(240px) rotate(-45deg);
-    opacity: 0;
-  }
-}
-
-.shooting-star-streak {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(124, 180, 255, 0.4), transparent);
-  animation: shooting-star 12s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  animation-delay: 2s;
-  box-shadow: 0 0 8px rgba(124, 180, 255, 0.8);
-}
-
-.shooting-star-streak-2 {
-  background: linear-gradient(90deg, rgba(247, 200, 115, 0.9), rgba(155, 123, 255, 0.4), transparent);
-  animation: shooting-star 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  animation-delay: 8s;
-  box-shadow: 0 0 8px rgba(247, 200, 115, 0.8);
+  background: rgba(241, 243, 255, 0.28);
 }
 
 /* ---------- Màn công bố điểm sau vòng ---------- */
@@ -602,16 +506,6 @@
   to { opacity: 1; }
 }
 
-/* Lưới kỹ thuật mờ, tan dần ra mép */
-.galaxy-grid {
-  background-image:
-    linear-gradient(rgba(124, 180, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(124, 180, 255, 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 46%, #000 12%, transparent 80%);
-  mask-image: radial-gradient(ellipse 78% 68% at 50% 46%, #000 12%, transparent 80%);
-}
-
 .galaxy-vignette { background: radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(2, 3, 10, 0.72) 100%); }
 
 /* Hạt nhiễu phim: bớt phẳng, chống sọc màu ở gradient tối */
@@ -624,65 +518,6 @@
   .galaxy-layer, .galaxy-arms, .galaxy-nebula { animation: none; }
 }
 
-/* ---- Bề mặt kính: ánh sáng nhẹ từ trên xuống, viền mảnh ánh chàm ---- */
-.bg-\[\#0A0D22\],
-.bg-\[\#11163A\] {
-  background-image: linear-gradient(180deg, rgba(150, 165, 255, 0.05), rgba(150, 165, 255, 0) 46%);
-}
-
-@layer components {
-  /* Khung HUD: hai góc vát kiểu buồng lái. Thêm class "hud" vào thẻ muốn có. */
-  .hud { position: relative; }
-  .hud::before,
-  .hud::after {
-    content: '';
-    position: absolute;
-    width: 11px;
-    height: 11px;
-    pointer-events: none;
-    border: 1px solid rgba(165, 180, 255, 0.6);
-    transition: border-color 0.25s ease, width 0.25s ease, height 0.25s ease;
-  }
-  .hud::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
-  .hud::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
-  .hud-gold::before, .hud-gold::after { border-color: rgba(247, 200, 115, 0.85); }
-  .hud-ice::before, .hud-ice::after { border-color: rgba(124, 180, 255, 0.8); }
-
-  /* Chữ tiêu đề ánh sao: vàng nhạt chuyển trắng rồi tím */
-  .text-gold-gradient {
-    background-image: linear-gradient(100deg, #FBE0A8 0%, #EEF0FF 45%, #B9A6FF 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
-
-  /* Nhãn kỹ thuật nhỏ: chữ hoa, giãn chữ, màu chàm nhạt */
-  .tech-label {
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #8F98D6;
-  }
-}
-
-/* Thanh trên cùng: vạch sáng chuyển màu mảnh dưới viền */
-.nav-hairline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(155, 123, 255, 0.55) 22%, rgba(124, 180, 255, 0.75) 50%, rgba(255, 93, 143, 0.45) 78%, transparent);
-  pointer-events: none;
-}
-
-/* Vòng quỹ đạo của logo */
-@keyframes orbit-spin { to { transform: rotate(360deg); } }
-.orbit-ring { animation: orbit-spin 14s linear infinite; transform-origin: 50% 50%; }
-@media (prefers-reduced-motion: reduce) { .orbit-ring { animation: none; } }
 
 /* ---- Nút chuông: mặt kim loại có vệt sáng + vòng ngoài mảnh (thay cho khối vàng phẳng) ---- */
 .buzzer-active {
@@ -699,12 +534,12 @@
 /* =====================================================================
    CHẾ ĐỘ NHẸ (máy yếu / điện thoại): <html data-perf="low">, xem utils/perf.ts
    ===================================================================== */
+/* Kính mờ (backdrop-filter) là hiệu ứng tốn nhất trên điện thoại: thay bằng nền đặc hơn */
 [data-perf="low"] .galaxy-layer,
 [data-perf="low"] .galaxy-nebula {
   animation: none !important;
   will-change: auto;
 }
-/* Kính mờ (backdrop-filter) là hiệu ứng tốn nhất trên điện thoại: thay bằng nền đặc hơn */
 [data-perf="low"] [class*="backdrop-blur"] {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
