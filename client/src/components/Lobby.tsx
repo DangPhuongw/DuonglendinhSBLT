@@ -120,8 +120,8 @@ export const Lobby: React.FC = () => {
 
     if (invitedCode && !showFullForm) {
       return (
-        <div className="w-full h-full overflow-hidden flex flex-col items-center justify-center p-4">
-          <form onSubmit={handleInvitedJoin} className={`rx-fade-up w-full max-w-[420px] ${card} rounded-2xl p-6 sm:p-8 text-[#EEF0FF]`}>
+        <div className="w-full h-full overflow-y-auto flex flex-col items-center p-4">
+          <form onSubmit={handleInvitedJoin} className={`rx-fade-up my-auto w-full max-w-[420px] ${card} rounded-2xl p-6 sm:p-8 text-[#EEF0FF]`}>
             <p className="text-sm text-[#A6ACDB]">Bạn được mời vào phòng</p>
             <div className="mt-1 mb-6 font-digital text-[40px] leading-none font-medium tracking-[0.12em] text-[#F7C873] tabular-nums">
               {invitedCode}
@@ -165,18 +165,18 @@ export const Lobby: React.FC = () => {
     }
 
     return (
-      <div className="w-full h-full overflow-hidden flex items-center justify-center px-2 py-4 sm:px-4">
-        <div className="rx-fade-up w-full grid lg:grid-cols-[400px_minmax(0,1fr)] xl:grid-cols-[420px_minmax(0,1fr)] gap-10 xl:gap-16 items-center">
+      <div className="w-full h-full overflow-y-auto flex px-2 py-4 sm:px-4">
+        <div className="rx-fade-up my-auto w-full grid lg:grid-cols-[400px_minmax(0,1fr)] xl:grid-cols-[420px_minmax(0,1fr)] gap-10 xl:gap-16 items-center">
           {/* Cột trái: tiêu đề + biểu mẫu */}
           <div className="w-full max-w-[420px] mx-auto lg:mx-0">
-            <h1 className="font-display text-[44px] sm:text-[56px] xl:text-[64px] leading-[1.02] font-bold tracking-[-0.01em] text-[#EEF0FF]">
+            <h1 className="font-display text-[44px] sm:text-[56px] xl:text-[64px] short:text-[40px] leading-[1.02] font-bold tracking-[-0.01em] text-[#EEF0FF]">
               Đấu trường <span className="block text-[#F7C873]">trí tuệ</span>
             </h1>
             <p className="mt-3 text-[15px] leading-[22px] text-[#A6ACDB]">
               Phòng thi theo format Đường lên đỉnh Olympia: bốn vòng, năm thí sinh, khán giả xem trực tiếp.
             </p>
 
-            <div className={`mt-8 ${card} rounded-2xl p-6 text-[#EEF0FF]`}>
+            <div className={`mt-8 short:mt-5 ${card} rounded-2xl p-6 short:py-5 text-[#EEF0FF]`}>
               {errorBox}
 
               <label className={label} htmlFor="lobby-name">

@@ -31,14 +31,29 @@ export const Navbar: React.FC = () => {
     return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
   }, []);
 
+  // Âm lượng 0% nghe như tắt: thanh trượt bị ẩn trên màn hình hẹp nên nút phải tự báo và bấm là bật lại tiếng
+  const UNMUTE_PERCENT = 50;
+  const bgmAudible = bgmEnabled && bgmVolume > 0;
+  const ttsAudible = ttsEnabled && ttsVolume > 0;
+
   const toggleBgm = () => {
+    if (bgmEnabled && bgmVolume === 0) {
+      changeBgmVolume(UNMUTE_PERCENT);
+      return;
+    }
     const next = bgmManager.toggle();
     setBgmEnabled(next);
+    if (next && bgmVolume === 0) changeBgmVolume(UNMUTE_PERCENT);
   };
 
   const toggleTts = () => {
+    if (ttsEnabled && ttsVolume === 0) {
+      changeTtsVolume(UNMUTE_PERCENT);
+      return;
+    }
     const next = voiceReader.toggle();
     setTtsEnabled(next);
+    if (next && ttsVolume === 0) changeTtsVolume(UNMUTE_PERCENT);
   };
 
   const changeTtsVolume = (value: number) => {
@@ -93,13 +108,13 @@ export const Navbar: React.FC = () => {
         {/* Voice reading toggle + volume */}
         <button
           onClick={toggleTts}
-          aria-pressed={ttsEnabled}
-          className={`${ctrl} ${ttsEnabled ? 'text-[#EEF0FF] bg-[#141A44] border-[#EEF0FF]/[0.08]' : 'text-[#A6ACDB] hover:text-[#EEF0FF] hover:bg-[#141A44]'}`}
-          title={ttsEnabled ? 'Tắt đọc câu hỏi (Tiếng Việt)' : 'Bật đọc câu hỏi (Tiếng Việt)'}
+          aria-pressed={ttsAudible}
+          className={`${ctrl} ${ttsAudible ? 'text-[#EEF0FF] bg-[#141A44] border-[#EEF0FF]/[0.08]' : 'text-[#A6ACDB] hover:text-[#EEF0FF] hover:bg-[#141A44]'}`}
+          title={ttsEnabled && ttsVolume === 0 ? 'Giọng đọc đang ở 0%: bấm để bật lại tiếng' : ttsEnabled ? 'Tắt đọc câu hỏi (Tiếng Việt)' : 'Bật đọc câu hỏi (Tiếng Việt)'}
         >
           <Headphones size={16} strokeWidth={1.5} className="text-[#A6ACDB]" />
           <span className="hidden sm:inline">Giọng đọc</span>
-          {stateDot(ttsEnabled)}
+          {stateDot(ttsAudible)}
         </button>
         {/* Thiết bị không có giọng tiếng Việt: giọng đọc bị tắt để khỏi đọc nhầm bằng tiếng Anh */}
         {voiceStatus === 'missing' && (
@@ -149,13 +164,13 @@ export const Navbar: React.FC = () => {
         {/* BGM Music toggle */}
         <button
           onClick={toggleBgm}
-          aria-pressed={bgmEnabled}
-          className={`${ctrl} ${bgmEnabled ? 'text-[#EEF0FF] bg-[#141A44] border-[#EEF0FF]/[0.08]' : 'text-[#A6ACDB] hover:text-[#EEF0FF] hover:bg-[#141A44]'}`}
-          title={bgmEnabled ? 'Nhạc nền đang bật (bấm để tắt)' : 'Nhạc nền đang tắt (bấm để bật)'}
+          aria-pressed={bgmAudible}
+          className={`${ctrl} ${bgmAudible ? 'text-[#EEF0FF] bg-[#141A44] border-[#EEF0FF]/[0.08]' : 'text-[#A6ACDB] hover:text-[#EEF0FF] hover:bg-[#141A44]'}`}
+          title={bgmEnabled && bgmVolume === 0 ? 'Nhạc nền đang ở 0%: bấm để bật lại tiếng' : bgmEnabled ? 'Nhạc nền đang bật (bấm để tắt)' : 'Nhạc nền đang tắt (bấm để bật)'}
         >
           <Music size={16} strokeWidth={1.5} className="text-[#A6ACDB]" />
           <span className="hidden md:inline">Nhạc nền</span>
-          {stateDot(bgmEnabled)}
+          {stateDot(bgmAudible)}
         </button>
         <VolumeSlider
           className="hidden xl:flex mr-2"
