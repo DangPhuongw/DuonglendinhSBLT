@@ -242,7 +242,7 @@ export const TangTocRound: React.FC = () => {
                       <div className="text-xs sm:text-sm mt-0.5">
                         {hasSubmitted ? (
                           <span
-                            className={`font-heading font-medium ${
+                            className={`font-heading font-medium uppercase ${
                               res.isCorrect ? 'text-[#43E6B5]' : 'text-[#7C84BC] line-through'
                             }`}
                           >

@@ -6,6 +6,10 @@ export default {
   ],
   theme: {
     extend: {
+      // Màn hình thấp (điện thoại nằm ngang, laptop dưới 800px chiều cao): thu gọn phần đầu trang chủ
+      screens: {
+        short: { raw: '(max-height: 800px)' },
+      },
       fontFamily: {
         // Thân chữ: Be Vietnam Pro (thiết kế cho tiếng Việt). Tiêu đề: Chakra Petch (vát góc, kiểu kỹ thuật).
         // Số điểm / mã phòng: Oxanium (vuông vức, kiểu bảng điện tử), rơi về Chakra Petch với dấu tiếng Việt.

@@ -89,7 +89,7 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
       </div>
       <div className="w-full bg-[#0A0D22] rounded-full h-3 sm:h-3.5 p-0.5 overflow-hidden border border-[#EEF0FF]/10">
         <div
-          className={`h-full rounded-full transition-[color,background-color,border-color,opacity,transform] duration-100 ease-linear ${barColor}`}
+          className={`h-full rounded-full transition-[width,background-color] duration-100 ease-linear ${barColor}`}
           style={{ width: `${percent}%` }}
         />
       </div>
